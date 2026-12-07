@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fung Biomechanics Study — Ch. 1</title>
+<style>
+  :root { --navy:#0f2a43; --blue:#dbe7f3; --ink:#1a1a1a; --bg:#f7f5f0; --card:#ffffff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  header { background:var(--navy); color:#fff; padding:18px 20px 14px; }
+  header h1 { font-family:'Segoe UI', Arial, sans-serif; font-size:22px; margin:0 0 2px; }
+  header p { margin:0; font-size:13.5px; opacity:.85; font-style:italic; }
+  nav { display:flex; gap:8px; padding:12px 20px 0; max-width:860px; margin:0 auto; }
+  nav button { font-family:'Segoe UI', Arial, sans-serif; font-size:15px; padding:9px 18px; border:2px solid var(--navy); background:#fff; color:var(--navy); border-radius:8px; cursor:pointer; }
+  nav button.active { background:var(--navy); color:#fff; }
+  main { max-width:860px; margin:0 auto; padding:10px 20px 40px; }
+  /* Guide typography (matches the PDF theme) */
+  #guide h1 { font-family:'Segoe UI', Arial, sans-serif; color:var(--navy); font-size:24px; border-bottom:2.5px solid var(--navy); padding-bottom:6px; }
+  #guide h2 { font-family:'Segoe UI', Arial, sans-serif; color:var(--navy); font-size:19px; border-bottom:1.2px solid var(--navy); padding-bottom:4px; margin-top:28px; }
+  #guide h3 { font-family:'Segoe UI', Arial, sans-serif; color:var(--navy); font-size:16px; margin-top:20px; }
+  #guide blockquote { background:var(--blue); border-left:4px solid var(--navy); margin:14px 0; padding:10px 14px; }
+  #guide blockquote p { margin:4px 0; }
+  #guide table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14.5px; }
+  #guide th { background:var(--navy); color:#fff; font-family:'Segoe UI', Arial, sans-serif; text-align:left; padding:7px 10px; }
+  #guide td { border:0.6pt solid #b9c6d2; padding:6px 10px; vertical-align:top; }
+  #guide tr:nth-child(even) td { background:#eef3f8; }
+  #guide code { font-family: Consolas, monospace; font-size:0.92em; }
+  /* Flashcards */
+  #cards { display:none; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 16px; }
+  .chips button { font-family:'Segoe UI', Arial, sans-serif; font-size:13px; padding:6px 12px; border:1.5px solid var(--navy); border-radius:20px; background:#fff; color:var(--navy); cursor:pointer; }
+  .chips button.active { background:var(--navy); color:#fff; }
+  .flashcard { background:var(--card); border:2px solid var(--navy); border-radius:14px; min-height:260px; padding:26px; cursor:pointer; box-shadow:0 3px 10px rgba(15,42,67,.15); }
+  .flashcard .topic { font-family:'Segoe UI', Arial, sans-serif; font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; color:#5a7186; margin-bottom:12px; }
+  .flashcard .face-label { font-family:'Segoe UI', Arial, sans-serif; font-size:12px; font-weight:bold; color:var(--navy); margin-bottom:8px; }
+  .flashcard .text { font-size:19px; }
+  .flashcard .hint { margin-top:18px; font-size:13px; color:#5a7186; font-style:italic; }
+  .controls { display:flex; align-items:center; gap:10px; margin-top:16px; flex-wrap:wrap; }
+  .controls button { font-family:'Segoe UI', Arial, sans-serif; font-size:15px; padding:9px 16px; border:2px solid var(--navy); background:#fff; color:var(--navy); border-radius:8px; cursor:pointer; }
+  .controls button.primary { background:var(--navy); color:#fff; }
+  .counter { font-family:'Segoe UI', Arial, sans-serif; font-size:14px; color:#41586c; margin-left:auto; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 30px; font-size:13px; color:#5a7186; }
+  footer a { color:var(--navy); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Fung Biomechanics Study</h1>
+  <p>Chapter 1 — Physical Principles of Circulation · Biomechanics: Circulation (2nd ed.)</p>
+</header>
+<nav>
+  <button id="tab-guide" class="active" onclick="showView('guide')">📖 Study Guide</button>
+  <button id="tab-cards" onclick="showView('cards')">🃏 Flashcards (20)</button>
+</nav>
+<main>
+  <section id="guide"><h1>Study Guide — Fung, <em>Biomechanics: Circulation</em>, Chapter 1</h1>
+<h2>"Physical Principles of Circulation" (pp. 1–22)</h2>
+<p>Built from the actual chapter text (2nd edition PDF), Dec 6, 2026.
+Companion: Anki deck <code>fung-circulation-ch1.apkg</code> (20 cards).</p>
+<hr />
+<h2>The chapter in one sentence</h2>
+<p>The whole circulation runs on three bookkeeping rules — conservation of <strong>mass, momentum, and energy</strong> — and this chapter cashes each one out into a usable law: continuity, the equation of motion, and the energy (generalized Bernoulli) equation.</p>
+<p>Fung's own moral, §1.1: <em>"There is nothing more cost effective than learning the general principles and remembering to apply them."</em> The Greeks knew the anatomy and still missed circulation because they never applied conservation of mass. Harvey did — and won.</p>
+<hr />
+<h2>Section by section</h2>
+<h3>1.1 Conservation Laws (p. 1)</h3>
+<ul>
+<li><strong>Mass:</strong> whatever flows in must flow out.</li>
+<li>At any junction: flows in = flows out (Kirchhoff's rule, same as electric circuits).</li>
+<li>In one tube, steady flow: average speed is <strong>inversely proportional to cross-sectional area</strong>. Narrow → fast; wide total area → slow.</li>
+<li><strong>Momentum:</strong> momentum changes only when a force acts (Newton's law). This becomes the equation of motion in §1.3.</li>
+<li><strong>Energy:</strong> the heart's work is fully accounted for. This becomes the energy balance in §1.11.</li>
+</ul>
+<h3>1.2 Forces That Drive or Resist Blood Flow (pp. 1–3)</h3>
+<ul>
+<li><strong>Pressure does not move blood. The pressure <em>gradient</em> does.</strong> (Difference in pressure between two points, per unit distance.)</li>
+<li>Driving forces: pressure gradient + gravity.</li>
+<li>Resisting forces: shear forces from blood's viscosity, and turbulence.</li>
+<li>Vocabulary that matters:</li>
+<li><strong>Stress</strong> = force ÷ area (unit: Pascal). Two kinds: <em>normal</em> stress (perpendicular) and <em>shear</em> stress (tangential).</li>
+<li>Pressure is a normal stress.</li>
+<li>In steady flow, pressure force and shear force <strong>balance</strong>. Out of balance → the fluid accelerates or decelerates.</li>
+<li>Vessel size is itself a function of pressure — a feedback loop that can have dramatic effects (preview of the lung, §1.3).</li>
+</ul>
+<h3>1.3 Newton's Law of Motion Applied to a Fluid (pp. 3–6)</h3>
+<ul>
+<li>The chapter's master equation, in Fung's words:<blockquote>
+<p>Density × (transient acceleration + convective acceleration) = −pressure gradient + divergence of stresses + gravity per unit volume</p>
+</blockquote>
+</li>
+<li><strong>Transient acceleration</strong> = velocity changing with <em>time</em> at a fixed place (the pulse; ∂u/∂t).</li>
+<li><strong>Convective acceleration</strong> = velocity changing because the particle <em>moves into</em> a region of different speed (narrowings, entrances, valve jets).</li>
+<li>Turbulence, defined here: the difference between one heartbeat's velocity record and the ensemble average of many beats. Random motion — statistically predictable, individually unpredictable.</li>
+<li><strong>Gravity is not a footnote:</strong> blood pressure at any point = pumping pressure + gravity (hydrostatic) term − frictional losses.</li>
+<li>Worked example: the upright lung. Pressure at the apex is lower than at the base by (lung height × g × blood density). Compliant capillaries there may carry <strong>virtually no flow at the apex, full flow at the base</strong>.</li>
+</ul>
+<h3>1.4 Importance of Turbulence (pp. 6–8)</h3>
+<ul>
+<li>Flow vocabulary: <em>steady</em> (time-independent), <em>unsteady</em>, <em>turbulent</em> (stochastic — eddies within eddies), <em>laminar</em> (not turbulent).</li>
+<li>Reality check: flow in the aorta is turbulent and unsteady. Blood flow is laminar <strong>only in sufficiently small vessels</strong>.</li>
+<li>Why turbulence costs:</li>
+<li>It dissipates energy; resistance to the same flow rises greatly.</li>
+<li>Velocity profile changes: laminar = parabolic; turbulent = blunt in the center, sharp at the wall → <strong>wall shear strain rate much higher</strong> → wall shear stress can rise many-fold at the same flow rate.</li>
+<li>Turbulent "friction" = molecular friction (small part) + eddy convection (the big part).</li>
+<li>Clinical hooks (this is why the section exists):</li>
+<li><strong>Korotkoff sounds</strong> = jet noise of rushing blood (blood pressure measurement).</li>
+<li><strong>Heart murmur</strong> = turbulent noise. <strong>Bruit</strong> = turbulence downstream of a stenosis — a stenosis you can <em>hear</em>.</li>
+<li>Turbulence is strongly implicated in <strong>atherogenesis</strong>; plaques form at turbulent sites in the aorta.</li>
+<li>Turbulence is partly controllable — medical device design depends on it.</li>
+</ul>
+<h3>1.5 Deceleration as a Generator of Pressure Gradient (p. 8)</h3>
+<ul>
+<li>Strip the master equation down (no turbulence, ignore gravity/friction): Density × acceleration = −pressure gradient.</li>
+<li>So <strong>deceleration (negative acceleration) → pressure rises in the direction of flow.</strong></li>
+<li>The payoff — <strong>how heart valves actually close:</strong></li>
+<li>Mitral valve: the inflow jet hits the ventricular wall and breaks up → the stream decelerates → pressure on the ventricular side of the leaflets rises above the atrial side → the net force closes the valve.</li>
+<li><strong>Closure happens with no backward flow and no regurgitation.</strong> "Deceleration is the essence, not backward flow."</li>
+<li>Same principle: aortic valve, vein valves, lymphatic valves.</li>
+<li>Myth-buster: the <strong>papillary muscles play no role in opening or closing</strong> the valve. They prevent inversion into the atrium during systole.</li>
+</ul>
+<h3>1.6 Generalized Bernoulli's Equation (pp. 9–10)</h3>
+<ul>
+<li>Question it answers: given pressure and velocity at one station in a vessel, find them at another.</li>
+<li>Pressure drop from station 0 to station x = kinetic-energy change + height (potential) term + rate of change of kinetic energy in between + <strong>integrated frictional loss</strong>.</li>
+<li>Plain <strong>Bernoulli</strong> is what survives if you delete the last two terms — valid only for steady, frictionless (inviscid) flow. Core trade-off: <strong>pressure rises when flow slows, falls when flow speeds up.</strong></li>
+<li>Which terms matter depends on vessel size:</li>
+<li>Aorta / vena cava: frictional loss can be neglected; keep everything else.</li>
+<li>Small vessels: friction grows. At ≤100 µm, friction is the <strong>predominant</strong> term.</li>
+<li>Capillaries: pressure drop balances frictional loss <strong>exclusively</strong>.</li>
+</ul>
+<h3>1.7 Analysis of Total Peripheral Flow Resistance (pp. 10–13)</h3>
+<ul>
+<li>Apply §1.6 from the aortic valve to the right atrium, average over several heartbeats, and everything cancels except friction:<blockquote>
+<p><strong>Systemic arterial pressure = cardiac output × total peripheral resistance</strong>
+(pressure at aortic valve − pressure at right atrium) = CO × TPR</p>
+</blockquote>
+</li>
+<li>TPR is <em>defined</em> as integrated frictional loss ÷ cardiac output — the sum of pressure drops along every segment of every pathway.</li>
+<li><strong>Poiseuille's law</strong> (steady laminar flow in a rigid tube): Q = πd⁴Δp / 128μL, so tube resistance = <strong>128μL / πd⁴</strong>.</li>
+<li>Resistance ∝ viscosity × length, and ∝ <strong>1/diameter⁴</strong>.</li>
+<li><strong>Halve the diameter → 16× the resistance.</strong> Diameter is the most effective control knob there is.</li>
+<li>That's the arterioles' job: muscular walls change diameter to distribute flow.</li>
+<li>Vessels in parallel: a generation of N identical vessels has 1/N the resistance of one.</li>
+<li>Poiseuille resistance is the <em>minimum</em> possible for a tube. Turbulence and bifurcations only add.</li>
+<li><strong>Reynolds number</strong> NR = inertia force ÷ viscous force = (velocity × diameter) ÷ kinematic viscosity.</li>
+<li>Flow usually turns turbulent above <strong>NR ≈ 2300</strong> (exact value depends on pulse rate and whether flow is rising or falling).</li>
+<li>Turbulent resistance climbs with the Reynolds number; at NR = 3000, turbulent resistance is <strong>over 2×</strong> the laminar value.</li>
+<li>Human/dog ascending aorta: peak NR <strong>exceeds 3000</strong> — the biggest vessel lives on the turbulent edge.</li>
+</ul>
+<h3>1.8 Importance of Blood Rheology (pp. 13–14)</h3>
+<ul>
+<li>Why viscosity (μ) is not a constant for blood:</li>
+<li>Blood viscosity depends on: plasma protein concentration, red-cell deformability, cell aggregation tendency.</li>
+<li>Viscosity <strong>rises</strong> when: shear rate falls, hematocrit rises, temperature falls, cells aggregate or harden.</li>
+<li>(Full treatment lives in <em>Mechanical Properties of Living Tissues</em>, Ch. 3 — Phase 3 of the study plan.)</li>
+<li>Scale change: somewhere in the small arteries/veins, NR falls through 1. In capillaries NR ≈ <strong>10⁻² or less</strong> — inertia is irrelevant; viscosity and pressure run everything.</li>
+<li><strong>Apparent viscosity</strong> in microvessels: the value of μ that makes Poiseuille's law fit reality, absorbing all cell–wall interactions. It rises when:</li>
+<li>a. Oversized leukocytes/red cells obstruct capillaries</li>
+<li>b. Smooth muscle contracts (arterioles, capillary sphincters) — nerves, metabolites, mechanical stimuli</li>
+<li>c. Leukocytes adhere to the wall; injured endothelium → platelets activate → clotting</li>
+<li>d. Red cells harden — e.g., <strong>sickle cell disease</strong></li>
+</ul>
+<h3>1.9 Mechanics of Circulation (p. 14)</h3>
+<ul>
+<li>The victory lap: from conservation of mass + momentum plus a little anatomy, the chapter derived valve operation, the pressure–flow relation, and the basis of blood-pressure control and organ perfusion. Everything after this chapter is adding specific physical properties to the same frame.</li>
+</ul>
+<h3>1.10 A Little Bit of History (pp. 14–16)</h3>
+<ul>
+<li><strong>Praxagoras</strong> (3rd c. BC): noticed arteries and veins differ — but concluded arteries contain only <em>air</em> (pneuma). Why: in corpses the large arteries are empty. Fahraeus's explanation: after death the small arteries dilate, pressure in the large arteries goes <em>negative</em>, and opening the chest sucks air in. One wrong observation stalled the field for ~1,800 years.</li>
+<li><strong>China got there first on paper:</strong> the <em>Nei Jing</em> (attributed to Huang Ti, the Yellow Emperor) states that blood originates from the heart and circulates "like a circle without an end," returning in 50 steps.</li>
+<li><strong>Harvey (1578–1657)</strong> finally established circulation in the West — by applying conservation of mass (§1.1's point).</li>
+</ul>
+<h3>1.11 Energy Balance Equation (pp. 16–21)</h3>
+<ul>
+<li>The longest section: a full derivation of §1.6's equation from the first law of thermodynamics.</li>
+<li>The ledger, in words: rate of work done by pressure at both stations + work by wall stresses + heat in = rate of change of (kinetic + potential + internal) energy, including energy carried in and out by the moving fluid.</li>
+<li>Internal energy rises through <strong>viscous dissipation</strong> — mechanical energy converted to heat (the dissipation function).</li>
+<li>Working simplifications for blood flow: heat input usually negligible; wall work and wall-crossing kinetic energy usually negligible.</li>
+<li>Final product (Eq. 18): the generalized Bernoulli equation, now <em>derived</em>, valid for viscous and unsteady flow.</li>
+<li>Practical superpower: it lets you compute <strong>pressure from velocity measurements</strong> — the foundation of pulmonary ventilation theory, and usable anywhere the velocity field can be measured but the pressure field can't.</li>
+<li><strong>Skim strategy for this section:</strong> the integral bookkeeping (terms 1–10, material derivatives) is the hardest math in the chapter. Own the <em>statement</em> of the balance and Eq. 18's meaning; the derivation is reference material.</li>
+</ul>
+<hr />
+<h2>The three equations that run the chapter</h2>
+<ol>
+<li><strong>Motion (§1.3):</strong> density × (transient + convective acceleration) = −pressure gradient + viscous stresses + gravity.</li>
+<li><strong>Energy (§§1.6/1.11):</strong> pressure drop = Δkinetic + Δheight + Δkinetic-in-between + frictional loss. (Bernoulli = the frictionless special case.)</li>
+<li><strong>Resistance (§1.7):</strong> pressure = flow × resistance; for one tube, resistance = 128μL/πd⁴.</li>
+</ol>
+<h2>Numbers worth memorizing</h2>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turbulence threshold (Reynolds number)</td>
+<td>≈ 2300</td>
+</tr>
+<tr>
+<td>Peak Reynolds number, human aorta</td>
+<td>&gt; 3000</td>
+</tr>
+<tr>
+<td>Reynolds number, capillaries</td>
+<td>≈ 10⁻² or less</td>
+</tr>
+<tr>
+<td>Vessel size where friction takes over</td>
+<td>≤ 100 µm</td>
+</tr>
+<tr>
+<td>Diameter halved → resistance</td>
+<td>× 16</td>
+</tr>
+<tr>
+<td>Turbulent vs laminar resistance at NR = 3000</td>
+<td>&gt; 2×</td>
+</tr>
+</tbody>
+</table>
+<h2>Traps the chapter sets (and the Anki deck tests)</h2>
+<ul>
+<li><strong>Pressure vs pressure gradient</strong> — pressure alone moves nothing; the gradient does.</li>
+<li><strong>Valves are not closed by backflow</strong> — deceleration closes them; papillary muscles don't operate them at all.</li>
+<li><strong>Bernoulli is not the general law</strong> — it's the frictionless special case; in capillaries it's <em>only</em> friction.</li>
+<li><strong>Viscosity is not constant</strong> — blood is non-Newtonian; "apparent viscosity" is the microvessel patch.</li>
+<li><strong>Vessel diameter is not fixed</strong> — it depends on pressure, and that feedback can shut down flow entirely (lung apex).</li>
+</ul>
+<h2>Problems worth attempting (end of chapter)</h2>
+<ul>
+<li><strong>1.1</strong> Why can you hear turbulent flow but not laminar flow? <em>(§1.4)</em></li>
+<li><strong>1.5</strong> The Venturi tube, explained two ways. <em>(§§1.5–1.6)</em></li>
+<li><strong>1.14</strong> Why does resistance depend on the Reynolds number? <em>(§1.7)</em></li>
+<li><strong>1.16</strong> Using Fig. 1.4:1, why is turbulent resistance higher? <em>(§1.4)</em></li>
+<li><strong>1.18</strong> The blood-pressure cuff: what are you actually hearing? <em>(§1.4 — the best clinical payoff in the set)</em></li>
+<li>Problems 1.6–1.12 (red-cell mechanics) point ahead to <em>Mechanical Properties of Living Tissues</em> — park them for Phase 3/4.</li>
+</ul></section>
+  <section id="cards">
+    <div class="chips" id="chips"></div>
+    <div class="flashcard" id="flashcard" onclick="flip()">
+      <div class="topic" id="fc-topic"></div>
+      <div class="face-label" id="fc-label">QUESTION</div>
+      <div class="text" id="fc-text"></div>
+      <div class="hint" id="fc-hint">Tap the card to flip it</div>
+    </div>
+    <div class="controls">
+      <button onclick="prev()">← Prev</button>
+      <button class="primary" onclick="flip()">Flip</button>
+      <button onclick="next()">Next →</button>
+      <button onclick="shuffle()">🔀 Shuffle</button>
+      <span class="counter" id="counter"></span>
+    </div>
+  </section>
+</main>
+<footer>
+  Part of the <a href="https://github.com/mikellevans/fung-biomechanics-study">fung-biomechanics-study</a> project — an independent study aid; all explanations are original. Content shared under CC BY 4.0. Works fully offline.
+</footer>
+<script>
+const ALL = [{"topic": "Deceleration and Bernoulli", "q": "Section 1.5's surprise: how can DECELERATION create a pressure gradient?", "a": "Moving fluid has momentum. When flow slows suddenly, that momentum piles up as pressure. Fung uses this in his argument about how heart valves close."}, {"topic": "Deceleration and Bernoulli", "q": "What makes Fung's Bernoulli equation 'generalized' (Section 1.6)?", "a": "Textbook Bernoulli assumes frictionless flow, where energy is perfectly conserved. Fung's version subtracts the energy lost to viscous friction along the path — which real blood flow always has."}, {"topic": "Deceleration and Bernoulli", "q": "In a narrowing (stenosis), what does the Bernoulli trade-off say happens to pressure where the flow speeds up?", "a": "Pressure drops where speed rises: kinetic energy gained is pressure energy spent — and friction then takes an additional cut on top."}, {"topic": "Peripheral Resistance", "q": "How does Section 1.7 build up total peripheral resistance?", "a": "As a sum: the integrated frictional loss along every segment of the circuit, divided by the cardiac output. The arterioles are singled out as the control site — their muscular walls change diameter, and diameter is the strongest lever on resistance."}, {"topic": "Peripheral Resistance", "q": "Segments arranged in series, one after another: how do their resistances combine?", "a": "They add. Total resistance of a series path is the sum of each segment's resistance, and the same flow passes through all of them."}, {"topic": "Conservation Laws", "q": "Fung opens Chapter 1 with three conservation laws. Which three, and what does each one track in the circulation?", "a": "Mass — blood isn't created or destroyed inside the vessels. Momentum — forces change the flow's motion. Energy — the heart's work is fully accounted for: it converts or dissipates, it never vanishes."}, {"topic": "Conservation Laws", "q": "Continuity principle: in steady flow, what happens to blood's average speed where a vessel gets narrower?", "a": "It speeds up. Conservation of mass means the same volume passes every cross-section per second, so average speed is inversely proportional to cross-sectional area."}, {"topic": "Conservation Laws", "q": "Why is blood slowest in the capillaries, even though each capillary is tiny?", "a": "Continuity uses the TOTAL cross-sectional area. One capillary is tiny, but billions in parallel add up to the largest total area in the system — so average speed there is the lowest. That slowness is what gives exchange time to happen."}, {"topic": "Conservation Laws", "q": "At a vessel branch point, what is the Kirchhoff-style rule for the flows?", "a": "What flows in must flow out: flow entering a junction equals the sum of the flows leaving it — the same bookkeeping as electric currents at a junction."}, {"topic": "Forces and Newton's Law", "q": "What force drives blood flow, and what force mainly resists it?", "a": "The pressure gradient drives it — blood flows from higher pressure toward lower. Viscous friction resists it. Gravity and inertia also enter the full balance (Section 1.2)."}, {"topic": "Forces and Newton's Law", "q": "In the momentum balance (Navier-Stokes in words), what two kinds of acceleration does a parcel of blood experience?", "a": "Transient acceleration — speed changing with time at a fixed point (the pulse). Convective acceleration — speeding up or slowing down because the parcel moves into a region of different speed, e.g. entering a narrowing."}, {"topic": "Forces and Newton's Law", "q": "State the fluid momentum balance in plain words.", "a": "Density x (transient + convective acceleration) = -(pressure gradient) + (viscous stresses). Motion on the left, forces on the right — Newton's second law applied to a fluid."}, {"topic": "Overview and History", "q": "Name four figures from Fung's history of the field (Section 1.10).", "a": "Any four of: Huang Ti (the Yellow Emperor), Aristotle, Praxagoras, William Harvey — and the moderns Fung cites alongside them, Fahraeus and Harris."}, {"topic": "Overview and History", "q": "How long is Chapter 1, and what is its actual job in the book?", "a": "About 21 pages. It is the toolbox, not the tour: it lays down the conservation laws and balances that every later chapter — heart, arteries, microcirculation — spends."}, {"topic": "Energy Balance", "q": "Section 1.11 is the longest in the chapter. State its balance: the heart's work goes where?", "a": "Into pressure energy (the main product), kinetic energy of the moving blood, and gravitational potential energy — minus the share continuously dissipated as heat by viscous friction."}, {"topic": "Energy Balance", "q": "Why is the energy balance more than bookkeeping — what does it let you check?", "a": "It is an audit. Any proposed model of the circulation must balance the energy books; if the numbers don't close, the model is wrong somewhere. A lie detector for theories."}, {"topic": "Turbulence", "q": "Why does Fung give turbulence its own early section (1.4) — what does turbulence DO that matters clinically?", "a": "It makes noise. Turbulent flow generates the sounds medicine listens for: Korotkoff sounds (the blood-pressure cuff), heart murmurs, and bruits. It is also implicated in atherogenesis — where arterial disease develops."}, {"topic": "Turbulence", "q": "Laminar vs turbulent flow, one line each.", "a": "Laminar: smooth layers sliding past each other — quiet, orderly. Turbulent: chaotic mixing — noisy and energy-wasting."}, {"topic": "Blood Rheology", "q": "Why can't blood be treated as a simple Newtonian fluid like water? (Section 1.8)", "a": "Blood is a suspension — liquid packed with deformable red cells. Its viscosity is not constant: it changes with shear rate, hematocrit, and vessel size. Rheology is the study of exactly that flow behaviour."}, {"topic": "Blood Rheology", "q": "What does 'non-Newtonian' mean, in one sentence?", "a": "The fluid's viscosity depends on how it is being sheared — push it differently and it flows differently. Water doesn't care; blood does."}];
+let deck = ALL.slice(), idx = 0, flipped = false, filter = 'All';
+
+function topics() { return ['All'].concat([...new Set(ALL.map(c => c.topic))]); }
+function buildChips() {
+  const el = document.getElementById('chips');
+  el.innerHTML = '';
+  topics().forEach(t => {
+    const b = document.createElement('button');
+    b.textContent = t;
+    if (t === filter) b.className = 'active';
+    b.onclick = () => { filter = t; deck = (t === 'All') ? ALL.slice() : ALL.filter(c => c.topic === t); idx = 0; flipped = false; buildChips(); render(); };
+    el.appendChild(b);
+  });
+}
+function render() {
+  const c = deck[idx];
+  document.getElementById('fc-topic').textContent = c.topic;
+  document.getElementById('fc-label').textContent = flipped ? 'ANSWER' : 'QUESTION';
+  document.getElementById('fc-text').textContent = flipped ? c.a : c.q;
+  document.getElementById('fc-hint').textContent = flipped ? 'Tap to flip back' : 'Tap the card to flip it';
+  document.getElementById('counter').textContent = 'Card ' + (idx + 1) + ' of ' + deck.length;
+}
+function flip() { flipped = !flipped; render(); }
+function next() { idx = (idx + 1) % deck.length; flipped = false; render(); }
+function prev() { idx = (idx - 1 + deck.length) % deck.length; flipped = false; render(); }
+function shuffle() { for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; } idx = 0; flipped = false; render(); }
+function showView(v) {
+  document.getElementById('guide').style.display = v === 'guide' ? 'block' : 'none';
+  document.getElementById('cards').style.display = v === 'cards' ? 'block' : 'none';
+  document.getElementById('tab-guide').className = v === 'guide' ? 'active' : '';
+  document.getElementById('tab-cards').className = v === 'cards' ? 'active' : '';
+}
+document.addEventListener('keydown', e => {
+  if (document.getElementById('cards').style.display === 'none') return;
+  if (e.key === 'ArrowRight') next();
+  if (e.key === 'ArrowLeft') prev();
+  if (e.key === ' ') { e.preventDefault(); flip(); }
+});
+buildChips(); render();
+</script>
+</body>
+</html>
