@@ -11,9 +11,6 @@
   header { background:var(--navy); color:#fff; padding:18px 20px 14px; }
   header h1 { font-family:'Segoe UI', Arial, sans-serif; font-size:22px; margin:0 0 2px; }
   header p { margin:0; font-size:13.5px; opacity:.85; font-style:italic; }
-  nav { display:flex; gap:8px; padding:12px 20px 0; max-width:860px; margin:0 auto; }
-  nav button { font-family:'Segoe UI', Arial, sans-serif; font-size:15px; padding:9px 18px; border:2px solid var(--navy); background:#fff; color:var(--navy); border-radius:8px; cursor:pointer; }
-  nav button.active { background:var(--navy); color:#fff; }
   main { max-width:860px; margin:0 auto; padding:10px 20px 40px; }
   /* Guide typography (matches the PDF theme) */
   #guide h1 { font-family:'Segoe UI', Arial, sans-serif; color:var(--navy); font-size:24px; border-bottom:2.5px solid var(--navy); padding-bottom:6px; }
@@ -27,7 +24,7 @@
   #guide tr:nth-child(even) td { background:#eef3f8; }
   #guide code { font-family: Consolas, monospace; font-size:0.92em; }
   /* Flashcards */
-  #cards { display:none; }
+  #cards { }
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 16px; }
   .chips button { font-family:'Segoe UI', Arial, sans-serif; font-size:13px; padding:6px 12px; border:1.5px solid var(--navy); border-radius:20px; background:#fff; color:var(--navy); cursor:pointer; }
   .chips button.active { background:var(--navy); color:#fff; }
@@ -40,39 +37,91 @@
   .controls button { font-family:'Segoe UI', Arial, sans-serif; font-size:15px; padding:9px 16px; border:2px solid var(--navy); background:#fff; color:var(--navy); border-radius:8px; cursor:pointer; }
   .controls button.primary { background:var(--navy); color:#fff; }
   .counter { font-family:'Segoe UI', Arial, sans-serif; font-size:14px; color:#41586c; margin-left:auto; }
-  footer { max-width:860px; margin:0 auto; padding:0 20px 30px; font-size:13px; color:#5a7186; }
+  footer { max-width:1080px; margin:0 auto; padding:0 20px 30px; font-size:13px; color:#5a7186; }
   footer a { color:var(--navy); }
 
-  .chnav { display:flex; gap:8px; padding:14px 20px 0; max-width:860px; margin:0 auto; }
-  .chnav button { font-family:'Segoe UI', Arial, sans-serif; font-size:14px; padding:7px 14px; border:2px solid var(--navy); background:var(--blue); color:var(--navy); border-radius:20px; cursor:pointer; }
-  .chnav button.active { background:var(--navy); color:#fff; }
+
+  /* ===== Direction B: dashboard shell ===== */
+  .topbar { position:sticky; top:0; z-index:20; background:var(--navy); color:#fff; box-shadow:0 2px 8px rgba(15,42,67,.25); }
+  .topbar .row { max-width:1080px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .topbar .brand { font-family:'Segoe UI', Arial, sans-serif; font-weight:bold; font-size:17px; color:#fff; text-decoration:none; cursor:pointer; }
+  .topbar .spacer { flex:1; }
+  .topbar button { font-family:'Segoe UI', Arial, sans-serif; font-size:14px; padding:7px 13px; border:1.5px solid #fff; background:transparent; color:#fff; border-radius:8px; cursor:pointer; }
+  .topbar button.active { background:#fff; color:var(--navy); font-weight:bold; }
+  .topbar .ctx { font-family:'Segoe UI', Arial, sans-serif; font-size:14px; opacity:.9; }
+  main { max-width:1080px; }
+  /* Home / chapter cards */
+  #home .intro { font-size:16.5px; margin:14px 0 4px; }
+  .chapcards { display:grid; grid-template-columns:1fr; gap:16px; margin-top:16px; }
+  @media (min-width:760px){ .chapcards { grid-template-columns:1fr 1fr; } }
+  .chapcard { background:var(--card); border:2px solid var(--navy); border-radius:14px; padding:20px; box-shadow:0 3px 10px rgba(15,42,67,.12); }
+  .chapcard h2 { font-family:'Segoe UI', Arial, sans-serif; color:var(--navy); margin:0 0 2px; font-size:20px; }
+  .chapcard .sub { font-style:italic; color:#41586c; font-size:14px; margin-bottom:10px; }
+  .chapcard .meta { font-family:'Segoe UI', Arial, sans-serif; font-size:13.5px; color:#41586c; margin-bottom:12px; }
+  .prog { margin:8px 0; font-family:'Segoe UI', Arial, sans-serif; font-size:13px; color:#41586c; }
+  .prog .bar { height:9px; background:#e3ebf2; border-radius:6px; overflow:hidden; margin-top:3px; }
+  .prog .fill { height:100%; background:var(--navy); width:0%; transition:width .3s; }
+  .chapcard .actions { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .chapcard .actions button { font-family:'Segoe UI', Arial, sans-serif; font-size:15px; padding:9px 16px; border:2px solid var(--navy); background:#fff; color:var(--navy); border-radius:8px; cursor:pointer; }
+  .chapcard .actions button.primary { background:var(--navy); color:#fff; }
+  /* Guide layout + TOC */
+  .guidewrap { display:block; }
+  @media (min-width:960px){
+    .guidewrap { display:grid; grid-template-columns:250px 1fr; gap:26px; align-items:start; }
+    .toc { position:sticky; top:64px; max-height:calc(100vh - 84px); overflow:auto; }
+    .toctoggle { display:none !important; }
+    .tocbody { display:block !important; }
+  }
+  .toc { background:#fff; border:1.5px solid var(--navy); border-radius:10px; padding:12px 14px; margin:12px 0 18px; }
+  .toc h4 { font-family:'Segoe UI', Arial, sans-serif; color:var(--navy); margin:0 0 8px; font-size:14px; letter-spacing:.04em; text-transform:uppercase; }
+  .toc a { display:block; color:var(--ink); text-decoration:none; font-size:14px; padding:4px 6px; border-radius:6px; }
+  .toc a:hover { background:var(--blue); }
+  .toc a.lvl3 { padding-left:18px; font-size:13.5px; }
+  .toc .trow { display:flex; align-items:flex-start; gap:4px; }
+  .toc .trow a { flex:1; }
+  .toc .tick { font-family:'Segoe UI', Arial, sans-serif; border:1.5px solid var(--navy); background:#fff; color:var(--navy); border-radius:50%; width:21px; height:21px; font-size:12px; line-height:1; cursor:pointer; flex:none; margin-top:3px; padding:0; }
+  .toc .tick.done { background:var(--navy); color:#fff; }
+  .toctoggle { font-family:'Segoe UI', Arial, sans-serif; font-size:14px; padding:8px 14px; border:2px solid var(--navy); background:#fff; color:var(--navy); border-radius:8px; cursor:pointer; margin-top:12px; }
+  .sec-actions { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 4px; }
+  .sec-actions button { font-family:'Segoe UI', Arial, sans-serif; font-size:13.5px; padding:7px 12px; border-radius:8px; cursor:pointer; }
+  .cardlink { border:2px solid var(--navy); background:var(--blue); color:var(--navy); font-weight:bold; }
+  .readbtn { border:1.5px solid var(--navy); background:#fff; color:var(--navy); }
+  .readbtn.done { background:var(--navy); color:#fff; }
+  .chapnav-foot { display:flex; justify-content:space-between; gap:10px; margin-top:34px; border-top:1.5px solid #b9c6d2; padding-top:14px; }
+  .chapnav-foot button { font-family:'Segoe UI', Arial, sans-serif; font-size:14.5px; padding:9px 15px; border:2px solid var(--navy); background:#fff; color:var(--navy); border-radius:8px; cursor:pointer; }
 </style>
 </head>
 <body>
-<header>
-  <h1>Fung Biomechanics Study</h1>
-  <p id="chapter-subtitle">Chapter 1 — Physical Principles of Circulation · Biomechanics: Circulation (2nd ed.)</p>
-</header>
-<div class="chnav">
-  <button id="ch-1" class="active" onclick="setChapter(1)">Chapter 1</button>
-  <button id="ch-2" onclick="setChapter(2)">Chapter 2</button>
-</div>
-<nav>
-  <button id="tab-guide" class="active" onclick="showView('guide')">📖 Study Guide</button>
-  <button id="tab-cards" onclick="showView('cards')">🃏 Flashcards (20)</button>
-</nav>
+<div class="topbar"><div class="row">
+  <span class="brand" onclick="goHome()">📚 Fung Biomechanics Study</span>
+  <span class="ctx" id="ctx-label"></span>
+  <span class="spacer"></span>
+  <span id="ctx-nav" style="display:none">
+    <button id="tab-guide" onclick="showView('guide')">📖 Guide</button>
+    <button id="tab-cards" onclick="showView('cards')">🃏 Cards</button>
+  </span>
+</div></div>
 <main>
-  <section id="guide"><div id="guide-1"><h1>Study Guide — Fung, <em>Biomechanics: Circulation</em>, Chapter 1</h1>
-<h2>"Physical Principles of Circulation" (pp. 1–22)</h2>
+  <section id="home">
+    <p class="intro">Study guides and flashcards for Y. C. Fung's <em>Biomechanics: Circulation</em> (2nd ed.), built chapter by chapter. Pick a chapter to start — your progress is saved on this device.</p>
+    <div class="chapcards" id="chapcards"></div>
+  </section>
+  <section id="guide" style="display:none">
+    <button class="toctoggle" id="toctoggle" onclick="toggleToc()">☰ Contents</button>
+    <div class="guidewrap">
+      <nav class="toc" id="toc"><h4>Contents</h4><div class="tocbody" id="tocbody"></div></nav>
+      <div>
+        <div id="guide-1"><h1>Study Guide — Fung, <em>Biomechanics: Circulation</em>, Chapter 1</h1>
+<h2 id="g1-physical-principles-of-circulation-pp-1-">"Physical Principles of Circulation" (pp. 1–22)</h2>
 <p>Built from the actual chapter text (2nd edition PDF), Dec 6, 2026.
 Companion: Anki deck <code>fung-circulation-ch1.apkg</code> (20 cards).</p>
 <hr />
-<h2>The chapter in one sentence</h2>
+<h2 id="g1-the-chapter-in-one-sentence">The chapter in one sentence</h2>
 <p>The whole circulation runs on three bookkeeping rules — conservation of <strong>mass, momentum, and energy</strong> — and this chapter cashes each one out into a usable law: continuity, the equation of motion, and the energy (generalized Bernoulli) equation.</p>
 <p>Fung's own moral, §1.1: <em>"There is nothing more cost effective than learning the general principles and remembering to apply them."</em> The Greeks knew the anatomy and still missed circulation because they never applied conservation of mass. Harvey did — and won.</p>
 <hr />
-<h2>Section by section</h2>
-<h3>1.1 Conservation Laws (p. 1)</h3>
+<h2 id="g1-section-by-section">Section by section</h2>
+<h3 id="sec-1-1">1.1 Conservation Laws (p. 1)</h3>
 <ul>
 <li><strong>Mass:</strong> whatever flows in must flow out.</li>
 <li>At any junction: flows in = flows out (Kirchhoff's rule, same as electric circuits).</li>
@@ -80,7 +129,7 @@ Companion: Anki deck <code>fung-circulation-ch1.apkg</code> (20 cards).</p>
 <li><strong>Momentum:</strong> momentum changes only when a force acts (Newton's law). This becomes the equation of motion in §1.3.</li>
 <li><strong>Energy:</strong> the heart's work is fully accounted for. This becomes the energy balance in §1.11.</li>
 </ul>
-<h3>1.2 Forces That Drive or Resist Blood Flow (pp. 1–3)</h3>
+<div class="sec-actions"><button class="readbtn" data-ch="1" data-label="✓ Mark §1.1 read" data-readbtn="sec-1-1" onclick="toggleRead('sec-1-1')">✓ Mark §1.1 read</button></div><h3 id="sec-1-2">1.2 Forces That Drive or Resist Blood Flow (pp. 1–3)</h3>
 <ul>
 <li><strong>Pressure does not move blood. The pressure <em>gradient</em> does.</strong> (Difference in pressure between two points, per unit distance.)</li>
 <li>Driving forces: pressure gradient + gravity.</li>
@@ -91,7 +140,7 @@ Companion: Anki deck <code>fung-circulation-ch1.apkg</code> (20 cards).</p>
 <li>In steady flow, pressure force and shear force <strong>balance</strong>. Out of balance → the fluid accelerates or decelerates.</li>
 <li>Vessel size is itself a function of pressure — a feedback loop that can have dramatic effects (preview of the lung, §1.3).</li>
 </ul>
-<h3>1.3 Newton's Law of Motion Applied to a Fluid (pp. 3–6)</h3>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(1,'1.2')">🃏 Study the §1.2 cards (1)</button><button class="readbtn" data-ch="1" data-label="✓ Mark §1.2 read" data-readbtn="sec-1-2" onclick="toggleRead('sec-1-2')">✓ Mark §1.2 read</button></div><h3 id="sec-1-3">1.3 Newton's Law of Motion Applied to a Fluid (pp. 3–6)</h3>
 <ul>
 <li>The chapter's master equation, in Fung's words:<blockquote>
 <p>Density × (transient acceleration + convective acceleration) = −pressure gradient + divergence of stresses + gravity per unit volume</p>
@@ -103,7 +152,7 @@ Companion: Anki deck <code>fung-circulation-ch1.apkg</code> (20 cards).</p>
 <li><strong>Gravity is not a footnote:</strong> blood pressure at any point = pumping pressure + gravity (hydrostatic) term − frictional losses.</li>
 <li>Worked example: the upright lung. Pressure at the apex is lower than at the base by (lung height × g × blood density). Compliant capillaries there may carry <strong>virtually no flow at the apex, full flow at the base</strong>.</li>
 </ul>
-<h3>1.4 Importance of Turbulence (pp. 6–8)</h3>
+<div class="sec-actions"><button class="readbtn" data-ch="1" data-label="✓ Mark §1.3 read" data-readbtn="sec-1-3" onclick="toggleRead('sec-1-3')">✓ Mark §1.3 read</button></div><h3 id="sec-1-4">1.4 Importance of Turbulence (pp. 6–8)</h3>
 <ul>
 <li>Flow vocabulary: <em>steady</em> (time-independent), <em>unsteady</em>, <em>turbulent</em> (stochastic — eddies within eddies), <em>laminar</em> (not turbulent).</li>
 <li>Reality check: flow in the aorta is turbulent and unsteady. Blood flow is laminar <strong>only in sufficiently small vessels</strong>.</li>
@@ -117,7 +166,7 @@ Companion: Anki deck <code>fung-circulation-ch1.apkg</code> (20 cards).</p>
 <li>Turbulence is strongly implicated in <strong>atherogenesis</strong>; plaques form at turbulent sites in the aorta.</li>
 <li>Turbulence is partly controllable — medical device design depends on it.</li>
 </ul>
-<h3>1.5 Deceleration as a Generator of Pressure Gradient (p. 8)</h3>
+<div class="sec-actions"><button class="readbtn" data-ch="1" data-label="✓ Mark §1.4 read" data-readbtn="sec-1-4" onclick="toggleRead('sec-1-4')">✓ Mark §1.4 read</button></div><h3 id="sec-1-5">1.5 Deceleration as a Generator of Pressure Gradient (p. 8)</h3>
 <ul>
 <li>Strip the master equation down (no turbulence, ignore gravity/friction): Density × acceleration = −pressure gradient.</li>
 <li>So <strong>deceleration (negative acceleration) → pressure rises in the direction of flow.</strong></li>
@@ -127,7 +176,7 @@ Companion: Anki deck <code>fung-circulation-ch1.apkg</code> (20 cards).</p>
 <li>Same principle: aortic valve, vein valves, lymphatic valves.</li>
 <li>Myth-buster: the <strong>papillary muscles play no role in opening or closing</strong> the valve. They prevent inversion into the atrium during systole.</li>
 </ul>
-<h3>1.6 Generalized Bernoulli's Equation (pp. 9–10)</h3>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(1,'1.5')">🃏 Study the §1.5 cards (1)</button><button class="readbtn" data-ch="1" data-label="✓ Mark §1.5 read" data-readbtn="sec-1-5" onclick="toggleRead('sec-1-5')">✓ Mark §1.5 read</button></div><h3 id="sec-1-6">1.6 Generalized Bernoulli's Equation (pp. 9–10)</h3>
 <ul>
 <li>Question it answers: given pressure and velocity at one station in a vessel, find them at another.</li>
 <li>Pressure drop from station 0 to station x = kinetic-energy change + height (potential) term + rate of change of kinetic energy in between + <strong>integrated frictional loss</strong>.</li>
@@ -137,7 +186,7 @@ Companion: Anki deck <code>fung-circulation-ch1.apkg</code> (20 cards).</p>
 <li>Small vessels: friction grows. At ≤100 µm, friction is the <strong>predominant</strong> term.</li>
 <li>Capillaries: pressure drop balances frictional loss <strong>exclusively</strong>.</li>
 </ul>
-<h3>1.7 Analysis of Total Peripheral Flow Resistance (pp. 10–13)</h3>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(1,'1.6')">🃏 Study the §1.6 cards (1)</button><button class="readbtn" data-ch="1" data-label="✓ Mark §1.6 read" data-readbtn="sec-1-6" onclick="toggleRead('sec-1-6')">✓ Mark §1.6 read</button></div><h3 id="sec-1-7">1.7 Analysis of Total Peripheral Flow Resistance (pp. 10–13)</h3>
 <ul>
 <li>Apply §1.6 from the aortic valve to the right atrium, average over several heartbeats, and everything cancels except friction:<blockquote>
 <p><strong>Systemic arterial pressure = cardiac output × total peripheral resistance</strong>
@@ -156,7 +205,7 @@ Companion: Anki deck <code>fung-circulation-ch1.apkg</code> (20 cards).</p>
 <li>Turbulent resistance climbs with the Reynolds number; at NR = 3000, turbulent resistance is <strong>over 2×</strong> the laminar value.</li>
 <li>Human/dog ascending aorta: peak NR <strong>exceeds 3000</strong> — the biggest vessel lives on the turbulent edge.</li>
 </ul>
-<h3>1.8 Importance of Blood Rheology (pp. 13–14)</h3>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(1,'1.7')">🃏 Study the §1.7 cards (1)</button><button class="readbtn" data-ch="1" data-label="✓ Mark §1.7 read" data-readbtn="sec-1-7" onclick="toggleRead('sec-1-7')">✓ Mark §1.7 read</button></div><h3 id="sec-1-8">1.8 Importance of Blood Rheology (pp. 13–14)</h3>
 <ul>
 <li>Why viscosity (μ) is not a constant for blood:</li>
 <li>Blood viscosity depends on: plasma protein concentration, red-cell deformability, cell aggregation tendency.</li>
@@ -169,17 +218,17 @@ Companion: Anki deck <code>fung-circulation-ch1.apkg</code> (20 cards).</p>
 <li>c. Leukocytes adhere to the wall; injured endothelium → platelets activate → clotting</li>
 <li>d. Red cells harden — e.g., <strong>sickle cell disease</strong></li>
 </ul>
-<h3>1.9 Mechanics of Circulation (p. 14)</h3>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(1,'1.8')">🃏 Study the §1.8 cards (1)</button><button class="readbtn" data-ch="1" data-label="✓ Mark §1.8 read" data-readbtn="sec-1-8" onclick="toggleRead('sec-1-8')">✓ Mark §1.8 read</button></div><h3 id="sec-1-9">1.9 Mechanics of Circulation (p. 14)</h3>
 <ul>
 <li>The victory lap: from conservation of mass + momentum plus a little anatomy, the chapter derived valve operation, the pressure–flow relation, and the basis of blood-pressure control and organ perfusion. Everything after this chapter is adding specific physical properties to the same frame.</li>
 </ul>
-<h3>1.10 A Little Bit of History (pp. 14–16)</h3>
+<div class="sec-actions"><button class="readbtn" data-ch="1" data-label="✓ Mark §1.9 read" data-readbtn="sec-1-9" onclick="toggleRead('sec-1-9')">✓ Mark §1.9 read</button></div><h3 id="sec-1-10">1.10 A Little Bit of History (pp. 14–16)</h3>
 <ul>
 <li><strong>Praxagoras</strong> (3rd c. BC): noticed arteries and veins differ — but concluded arteries contain only <em>air</em> (pneuma). Why: in corpses the large arteries are empty. Fahraeus's explanation: after death the small arteries dilate, pressure in the large arteries goes <em>negative</em>, and opening the chest sucks air in. One wrong observation stalled the field for ~1,800 years.</li>
 <li><strong>China got there first on paper:</strong> the <em>Nei Jing</em> (attributed to Huang Ti, the Yellow Emperor) states that blood originates from the heart and circulates "like a circle without an end," returning in 50 steps.</li>
 <li><strong>Harvey (1578–1657)</strong> finally established circulation in the West — by applying conservation of mass (§1.1's point).</li>
 </ul>
-<h3>1.11 Energy Balance Equation (pp. 16–21)</h3>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(1,'1.10')">🃏 Study the §1.10 cards (1)</button><button class="readbtn" data-ch="1" data-label="✓ Mark §1.10 read" data-readbtn="sec-1-10" onclick="toggleRead('sec-1-10')">✓ Mark §1.10 read</button></div><h3 id="sec-1-11">1.11 Energy Balance Equation (pp. 16–21)</h3>
 <ul>
 <li>The longest section: a full derivation of §1.6's equation from the first law of thermodynamics.</li>
 <li>The ledger, in words: rate of work done by pressure at both stations + work by wall stresses + heat in = rate of change of (kinetic + potential + internal) energy, including energy carried in and out by the moving fluid.</li>
@@ -190,13 +239,13 @@ Companion: Anki deck <code>fung-circulation-ch1.apkg</code> (20 cards).</p>
 <li><strong>Skim strategy for this section:</strong> the integral bookkeeping (terms 1–10, material derivatives) is the hardest math in the chapter. Own the <em>statement</em> of the balance and Eq. 18's meaning; the derivation is reference material.</li>
 </ul>
 <hr />
-<h2>The three equations that run the chapter</h2>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(1,'1.11')">🃏 Study the §1.11 cards (1)</button><button class="readbtn" data-ch="1" data-label="✓ Mark §1.11 read" data-readbtn="sec-1-11" onclick="toggleRead('sec-1-11')">✓ Mark §1.11 read</button></div><h2 id="g1-the-three-equations-that-run-the-chapter">The three equations that run the chapter</h2>
 <ol>
 <li><strong>Motion (§1.3):</strong> density × (transient + convective acceleration) = −pressure gradient + viscous stresses + gravity.</li>
 <li><strong>Energy (§§1.6/1.11):</strong> pressure drop = Δkinetic + Δheight + Δkinetic-in-between + frictional loss. (Bernoulli = the frictionless special case.)</li>
 <li><strong>Resistance (§1.7):</strong> pressure = flow × resistance; for one tube, resistance = 128μL/πd⁴.</li>
 </ol>
-<h2>Numbers worth memorizing</h2>
+<h2 id="g1-numbers-worth-memorizing">Numbers worth memorizing</h2>
 <table>
 <thead>
 <tr>
@@ -231,7 +280,7 @@ Companion: Anki deck <code>fung-circulation-ch1.apkg</code> (20 cards).</p>
 </tr>
 </tbody>
 </table>
-<h2>Traps the chapter sets (and the Anki deck tests)</h2>
+<h2 id="g1-traps-the-chapter-sets-and-the-anki-deck">Traps the chapter sets (and the Anki deck tests)</h2>
 <ul>
 <li><strong>Pressure vs pressure gradient</strong> — pressure alone moves nothing; the gradient does.</li>
 <li><strong>Valves are not closed by backflow</strong> — deceleration closes them; papillary muscles don't operate them at all.</li>
@@ -239,7 +288,7 @@ Companion: Anki deck <code>fung-circulation-ch1.apkg</code> (20 cards).</p>
 <li><strong>Viscosity is not constant</strong> — blood is non-Newtonian; "apparent viscosity" is the microvessel patch.</li>
 <li><strong>Vessel diameter is not fixed</strong> — it depends on pressure, and that feedback can shut down flow entirely (lung apex).</li>
 </ul>
-<h2>Problems worth attempting (end of chapter)</h2>
+<h2 id="g1-problems-worth-attempting-end-of-chapter">Problems worth attempting (end of chapter)</h2>
 <ul>
 <li><strong>1.1</strong> Why can you hear turbulent flow but not laminar flow? <em>(§1.4)</em></li>
 <li><strong>1.5</strong> The Venturi tube, explained two ways. <em>(§§1.5–1.6)</em></li>
@@ -247,17 +296,18 @@ Companion: Anki deck <code>fung-circulation-ch1.apkg</code> (20 cards).</p>
 <li><strong>1.16</strong> Using Fig. 1.4:1, why is turbulent resistance higher? <em>(§1.4)</em></li>
 <li><strong>1.18</strong> The blood-pressure cuff: what are you actually hearing? <em>(§1.4 — the best clinical payoff in the set)</em></li>
 <li>Problems 1.6–1.12 (red-cell mechanics) point ahead to <em>Mechanical Properties of Living Tissues</em> — park them for Phase 3/4.</li>
-</ul></div><div id="guide-2" style="display:none"><h1>Study Guide — Fung, <em>Biomechanics: Circulation</em>, Chapter 2</h1>
-<h2>"The Heart" (pp. 23–107)</h2>
+</ul></div>
+        <div id="guide-2" style="display:none"><h1>Study Guide — Fung, <em>Biomechanics: Circulation</em>, Chapter 2</h1>
+<h2 id="g2-the-heart-pp-23-107">"The Heart" (pp. 23–107)</h2>
 <p>Built from the actual chapter text (2nd edition PDF), Dec 9, 2026.
 Companion: Anki deck <code>fung-circulation-ch2.apkg</code> (20 cards).</p>
 <hr />
-<h2>The chapter in one sentence</h2>
+<h2 id="g2-the-chapter-in-one-sentence">The chapter in one sentence</h2>
 <p>The heart is a pump whose every feature — its wiring, its valves, its wall stress — is set by the same conservation laws as Chapter 1, and the chapter's second half asks the harder question: not just how the pump moves blood, but what stress the wall itself lives under, measured from the heart's hidden <strong>zero-stress state</strong>.</p>
 <p>Fung's framing, §2.1: the heart is <em>"the prime mover of blood."</em> This chapter is 85 pages — the longest in the book — because the prime mover gets three treatments: the physiology of one beat (§§2.1–2.5), the full equation set (§§2.6–2.8), and the solid mechanics of the wall (§§2.9–2.12).</p>
 <hr />
-<h2>Section by section</h2>
-<h3>2.1 Introduction (pp. 23–26)</h3>
+<h2 id="g2-section-by-section">Section by section</h2>
+<h3 id="sec-2-1">2.1 Introduction (pp. 23–26)</h3>
 <ul>
 <li><strong>One beat, in order:</strong> ventricles fill in diastole → the inflow stream <em>decelerates</em>, and the pressure field that generates closes the AV valves (§1.5's mechanism, now at work) → muscle contracts, ventricular pressure rises → when ventricular pressure beats aortic/pulmonary pressure, the outflow valves open → ejection → the jet decelerates and closes them → relaxation, and diastole begins again.</li>
 <li><strong>The puzzle the aorta solves:</strong> LV pressure swings from ~0 to ~120 mmHg, yet aortic pressure barely ripples around a high mean. Stephen Hales (1733) credited aortic <strong>elasticity</strong>; Otto Frank (1899) formalized it as the <strong>Windkessel</strong> ("air vessel") theory, after the old hand-pumped fire engine with its air chamber smoothing the jet.</li>
@@ -273,14 +323,14 @@ Companion: Anki deck <code>fung-circulation-ch2.apkg</code> (20 cards).</p>
 <li>The wall is incompressible, so b follows a — and the punchline is that peak wall stress scales essentially with <strong>pressure × radius²</strong>. Raise either and stress climbs: that is the mechanical seed of <strong>hypertrophy</strong>. (Outside pressure pₒ ≈ pleural pressure — normally slightly negative, but positive in cardiac tamponade.)</li>
 <li><strong>Starling's law, mechanized:</strong> the number of sarcomeres in a muscle fiber is fixed, so sarcomere length is proportional to heart radius. Maximum isometric tension rises with sarcomere length along the ascending leg of the length–tension curve — so a better-filled (larger) heart contracts harder and reaches a higher systolic pressure. <strong>The law holds only while the operating point stays on that ascending leg.</strong></li>
 </ul>
-<h3>2.2 Geometry and Materials of the Heart (pp. 27–29)</h3>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(2,'2.1')">🃏 Study the §2.1 cards (2)</button><button class="readbtn" data-ch="2" data-label="✓ Mark §2.1 read" data-readbtn="sec-2-1" onclick="toggleRead('sec-2-1')">✓ Mark §2.1 read</button></div><h3 id="sec-2-2">2.2 Geometry and Materials of the Heart (pp. 27–29)</h3>
 <ul>
 <li>Four chambers: thin-walled atria, thick-walled ventricles, fibrous skeleton seating all four valve rings. The <strong>bundle of His is the only muscle connection</strong> between atria and ventricles — remember this when §2.3 routes the signal through it.</li>
 <li><strong>Valve sizing follows the job:</strong> the AV valves (mitral, tricuspid) are large — they fill the ventricles at low pressure and low velocity. The aortic and pulmonary valves are smaller — they eject at high velocity.</li>
 <li><strong>Fiber architecture (Streeter):</strong> LV wall fibers rotate continuously through the wall's depth — running apex-to-base (longitudinal) at the epicardium, around the circumference (like lines of latitude) at midwall, and longitudinal again at the endocardium. The wall is a wound, layered structure, not a uniform jelly — §2.10's shear strains and §2.12's layered models both trace back to this.</li>
 <li>Valves are thin collagen membranes; the pericardium is a lubricated sac that limits the heart's excursions.</li>
 </ul>
-<h3>2.3 Electric System (pp. 30–33)</h3>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(2,'2.2')">🃏 Study the §2.2 cards (2)</button><button class="readbtn" data-ch="2" data-label="✓ Mark §2.2 read" data-readbtn="sec-2-2" onclick="toggleRead('sec-2-2')">✓ Mark §2.2 read</button></div><h3 id="sec-2-3">2.3 Electric System (pp. 30–33)</h3>
 <ul>
 <li><strong>SA node</strong> — the pacemaker station (in humans ≈ 25 mm × 3–4 mm × 2 mm). Its <strong>P cells</strong> are the dominant pacemakers; the fetal heart tube is already beating by day 19–20.</li>
 <li>The signal's route and speeds — this section is a table of velocities, and the contrasts are the content:</li>
@@ -290,7 +340,7 @@ Companion: Anki deck <code>fung-circulation-ch2.apkg</code> (20 cards).</p>
 <li>Ventricular muscle, cell to cell: <strong>0.3–0.4 m/s</strong></li>
 <li>Failure modes: <strong>AV block</strong> (causes include inflammation, drugs — digitalis is named) and <strong>ectopic foci</strong> — backup pacemakers elsewhere in the walls that can initiate beats when the normal path is blocked or the SA node is depressed.</li>
 </ul>
-<h3>2.4 Mechanical Events in a Cardiac Cycle (pp. 34–41)</h3>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(2,'2.3')">🃏 Study the §2.3 cards (3)</button><button class="readbtn" data-ch="2" data-label="✓ Mark §2.3 read" data-readbtn="sec-2-3" onclick="toggleRead('sec-2-3')">✓ Mark §2.3 read</button></div><h3 id="sec-2-4">2.4 Mechanical Events in a Cardiac Cycle (pp. 34–41)</h3>
 <ul>
 <li>The heart is a <strong>coupled</strong> problem: blood flow obeys Navier–Stokes with the moving walls as boundary conditions; the walls obey the solid equations with blood pressure as the load. Neither side solves alone.</li>
 <li><strong>Normal numbers (Table 2.4:1)</strong> — the right heart runs the same cycle at a fraction of the pressure:</li>
@@ -345,7 +395,7 @@ Companion: Anki deck <code>fung-circulation-ch2.apkg</code> (20 cards).</p>
 <li><strong>The isovolumic pressure line (Suga et al., 1973):</strong> clamp the aorta at various volumes and record the max pressure the ventricle can develop; plotted against volume it's nearly a straight line, and the end-systolic corner of <em>every</em> normal loop lands on it — whatever the preload or afterload. It hits the volume axis at ≈ 5 ml (dog). <strong>Epinephrine shifts the line up and left; heart failure shifts it down and right.</strong> It's the chapter's load-independent measure of contractility.</li>
 <li>Fung's terminological warning: <em>isovolumic</em> is not <em>isometric</em> — the ventricle changes shape during "isovolumetric" contraction, so fiber length isn't truly constant. It's an approximation.</li>
 </ul>
-<h3>2.5 How Are the Heart Valves Operated? (pp. 42–48)</h3>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(2,'2.4')">🃏 Study the §2.4 cards (3)</button><button class="readbtn" data-ch="2" data-label="✓ Mark §2.4 read" data-readbtn="sec-2-4" onclick="toggleRead('sec-2-4')">✓ Mark §2.4 read</button></div><h3 id="sec-2-5">2.5 How Are the Heart Valves Operated? (pp. 42–48)</h3>
 <ul>
 <li>Structure first: the aortic valve has three semilunar cusps with the <strong>sinuses of Valsalva</strong> behind them; the mitral has two cusps (anterior/aortic and posterior/mural), chordae tendineae, and papillary muscles. (Leonardo drew these valves accurately a century before Harvey — Fung pauses to admire it.)</li>
 <li>The first correct fluid-mechanical account: <strong>Henderson &amp; Johnson (1912)</strong>, with table-top jet experiments. Lee &amp; Talbot (1979) supplied the math: in a constant-area stream the convective acceleration vanishes, leaving<blockquote>
@@ -358,12 +408,12 @@ Companion: Anki deck <code>fung-circulation-ch2.apkg</code> (20 cards).</p>
 <li>Model experiments only count if they're dynamically similar: match the <strong>Reynolds number</strong> and the <strong>Strouhal number</strong>, St = L/(UₘT) — cusp length over (peak velocity × beat period). Also called the reduced frequency.</li>
 <li><strong>So what are the papillary muscles for?</strong> Not operation — the valves open and close hydrodynamically without them (they're ~10% of heart mass, so they must earn it). Laplace's law for a membrane, T₁/r₁ + T₂/r₂ = pᵢ − pₒ, gives the answer: during isovolumetric contraction the papillary muscles shorten, pulling the closed cusps' tension T up and their radii of curvature r down — which raises the ventricular pressure the sealed valve can hold. Fung's verdict: they are <strong>controllers of ventricular pressure</strong> and structural extensions of the membrane, preventing it from inverting like an umbrella in a strong wind.</li>
 </ul>
-<h3>2.6 Equations of Heart Mechanics (pp. 49–64)</h3>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(2,'2.5')">🃏 Study the §2.5 cards (3)</button><button class="readbtn" data-ch="2" data-label="✓ Mark §2.5 read" data-readbtn="sec-2-5" onclick="toggleRead('sec-2-5')">✓ Mark §2.5 read</button></div><h3 id="sec-2-6">2.6 Equations of Heart Mechanics (pp. 49–64)</h3>
 <ul>
 <li>The toolbox chapter-within-the-chapter: Eulerian vs. Lagrangian descriptions, the material derivative, conservation of mass/momentum/energy in index notation, strain measures, Navier–Stokes for an incompressible Newtonian fluid, a subsection on blood rheology's effect, the relaxed myocardium, active contraction, constitutive equations derived from microstructure, viscoelasticity, and <strong>tissue remodeling under stress</strong>.</li>
 <li><strong>Skim strategy:</strong> like §1.11 in Chapter 1, own the <em>inventory</em> — know what each equation is for and that this is where §§2.9–2.12 shop — and let the derivations be reference material. One idea to keep: Fung insists continuum models come in a <strong>hierarchy</strong> (bare eye → microscope → electron microscope), each with its own minimum scale; "density," "stress," and "strain" are defined per scale, and the equations are stochastic below it.</li>
 </ul>
-<h3>2.7 Active Contraction of Heart Muscle (pp. 65–68)</h3>
+<div class="sec-actions"><button class="readbtn" data-ch="2" data-label="✓ Mark §2.6 read" data-readbtn="sec-2-6" onclick="toggleRead('sec-2-6')">✓ Mark §2.6 read</button></div><h3 id="sec-2-7">2.7 Active Contraction of Heart Muscle (pp. 65–68)</h3>
 <ul>
 <li><strong>Hill's three-element model:</strong> a contractile element (the actin–myosin sliding machinery) in series with a series elastic element (elasticity of the fibers and crossbridges), and that pair in parallel with a parallel element (connective tissue + unstimulated cells).<blockquote>
 <p>Total force: <strong>F = P + S</strong> (parallel-element force + series/contractile force)</p>
@@ -373,20 +423,20 @@ Companion: Anki deck <code>fung-circulation-ch2.apkg</code> (20 cards).</p>
 <li>Measured behavior: the <strong>resting (parallel-element) tension is exponential in stretch</strong> (Pinto &amp; Fung) — a little stretch past slack length costs a lot of tension, the same exponential stiffening signature as other soft tissues.</li>
 <li>Fung's honesty note: splitting the cell into "active" and "passive" elements is a working hypothesis with <em>no clear physical foundation</em> — the elements can't be pointed to in the tissue. Use the model, don't believe the anatomy.</li>
 </ul>
-<h3>2.8 Fluid Mechanics of the Heart (pp. 69–71)</h3>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(2,'2.7')">🃏 Study the §2.7 cards (1)</button><button class="readbtn" data-ch="2" data-label="✓ Mark §2.7 read" data-readbtn="sec-2-7" onclick="toggleRead('sec-2-7')">✓ Mark §2.7 read</button></div><h3 id="sec-2-8">2.8 Fluid Mechanics of the Heart (pp. 69–71)</h3>
 <ul>
 <li>Instead of a survey, Fung presents an allegory: <strong>Robert T. Jones's pulsating bulb</strong> (1969, 1972) — an idealized ventricle ejecting an inviscid, incompressible fluid, governed by a velocity potential.</li>
 <li>The pressure inside splits into two parts: the <strong>acceleration pressure</strong> (from the flow speeding up and slowing down) and the <strong>Bernoulli pressure</strong>, ρ|v|²/2 — which, in an oscillating flow, pulses at <strong>twice</strong> the frequency of the acceleration part.</li>
 <li>The humbling number: the pressure differences sloshing around <em>inside</em> the bulb amount to only <strong>3–5 mmHg</strong>, with acceleration and Bernoulli contributions the same size. The ventricle's internal fluid mechanics is a small-correction game; the wall does the heavy lifting. (For the full numerical treatment, Fung points to Peskin's immersed-boundary computations.)</li>
 </ul>
-<h3>2.9 Solid Mechanics of the Heart (pp. 72–80)</h3>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(2,'2.8')">🃏 Study the §2.8 cards (1)</button><button class="readbtn" data-ch="2" data-label="✓ Mark §2.8 read" data-readbtn="sec-2-8" onclick="toggleRead('sec-2-8')">✓ Mark §2.8 read</button></div><h3 id="sec-2-9">2.9 Solid Mechanics of the Heart (pp. 72–80)</h3>
 <ul>
 <li>Baseline: Lamé's classical solution for a pressurized thick-walled sphere (the §2.1 shell, solved exactly). Then Fung takes it apart — literally.</li>
 <li><strong>Residual stress:</strong> cut a ring of ventricle and it <strong>springs open</strong> (the opening angle); slice the opened piece and it deforms again. The unloaded, no-load heart still carries stress. There is a deeper configuration — the <strong>zero-stress state</strong> — and strain only means something measured from it.</li>
 <li><strong>Principle of optimal operation</strong> (Fung 1983; Takamizawa &amp; Hayashi's "uniform strain" theory is the same idea): suppose the ventricle is built so every myocyte reaches about the same peak tensile stress at end systole. Then sarcomere lengths must be about equal at end diastole — and therefore about equal in the zero-stress state.</li>
 <li><strong>The evidence (Rodriquez et al., 1993, rat LV):</strong> in the zero-stress state, sarcomere length is <strong>1.84 ± 0.05 µm and uniform across the wall</strong>. In the intact no-load heart it grades from epicardium to endocardium — precisely the gradient needed to make end-diastolic lengths come out uniform. The hypothesis survives its test.</li>
 </ul>
-<h3>2.10 Experimental Strain Analysis (pp. 81–85)</h3>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(2,'2.9')">🃏 Study the §2.9 cards (2)</button><button class="readbtn" data-ch="2" data-label="✓ Mark §2.9 read" data-readbtn="sec-2-9" onclick="toggleRead('sec-2-9')">✓ Mark §2.9 read</button></div><h3 id="sec-2-10">2.10 Experimental Strain Analysis (pp. 81–85)</h3>
 <ul>
 <li>How do you measure strain inside a beating wall? Implant tiny markers (gold or lead balls), film them with biplane X-ray cine, and group them into <strong>tetrahedra</strong>: a tetrahedron's six edges give six equations — exactly enough for the <strong>six components of Green's strain tensor</strong>. (Sonomicrometer triplets are the quicker, lower-detail alternative.)</li>
 <li>What the data say about the LV in systole:</li>
@@ -396,26 +446,26 @@ Companion: Anki deck <code>fung-circulation-ch2.apkg</code> (20 cards).</p>
 <li>Disease signature: occlude the LAD and within a few beats the ischemic region stops shortening — it <strong>lengthens and thins</strong> in systole instead, and the shear strains flip sign. Strain analysis sees ischemia mechanically, immediately.</li>
 <li>NMR imaging is named as the coming noninvasive method (the book predates routine cardiac MRI strain imaging).</li>
 </ul>
-<h3>2.11 Constitutive Equations of the Materials of the Heart (pp. 86–87)</h3>
+<div class="sec-actions"><button class="readbtn" data-ch="2" data-label="✓ Mark §2.10 read" data-readbtn="sec-2-10" onclick="toggleRead('sec-2-10')">✓ Mark §2.10 read</button></div><h3 id="sec-2-11">2.11 Constitutive Equations of the Materials of the Heart (pp. 86–87)</h3>
 <ul>
 <li>The honest-gap section. Decades of effort have produced <strong>no handbook</strong> of heart-material laws and constants. The obstacles, in Fung's list: the structure is too complex and multi-material; dissection injures the tissue; cutting off blood flow changes it; the Hill-model element split is nonunique; and the tissue <strong>remodels</strong> — composition, structure, and zero-stress state all drift under stress, with edema on top.</li>
 <li>The deep problem: <strong>there is no stress gauge.</strong> Strain can be measured (§2.10); stress never can, directly. Stress exists in practice only as the output of a boundary-value problem — assume a constitutive law, solve, compare against measured motion, adjust. Identifying the law <em>is</em> an inverse problem.</li>
 <li>Fung's prescription: do as many <strong>in vivo</strong> tests as possible — including deliberately bending the wall with concentrated loads to sweep stress and strain over wide ranges.</li>
 </ul>
-<h3>2.12 Stress Analysis (pp. 88–95)</h3>
+<div class="sec-actions"><button class="cardlink" onclick="studySection(2,'2.11')">🃏 Study the §2.11 cards (1)</button><button class="readbtn" data-ch="2" data-label="✓ Mark §2.11 read" data-readbtn="sec-2-11" onclick="toggleRead('sec-2-11')">✓ Mark §2.11 read</button></div><h3 id="sec-2-12">2.12 Stress Analysis (pp. 88–95)</h3>
 <ul>
 <li>With no stress gauge, stress analysis = computation: finite elements above all (the McCulloch–Omens–Guccione school), fed by §2.6's equations, §2.11's candidate laws, and §2.10's strain data for validation.</li>
 <li><strong>Match the model to the question</strong> (Table 2.12:1): a rough average needs only a homogenized Laplace-style estimate; local stress in ischemia or remodeling demands geographic detail <em>and</em> the zero-stress state.</li>
 <li>The compartment doctrine: a wall's layers (for a vessel: intima, media, adventitia) are separate continua, <strong>each with its own zero-stress state</strong>. Build each from its own zero-stress configuration and cement them together into the in-vivo body — displacements come out continuous, but <strong>strains jump at the borders</strong>, because each layer's strain is measured from a different reference. The no-load state, Fung insists, "has no physiological significance" and needn't appear in the analysis at all.</li>
 </ul>
 <hr />
-<h2>The three results that run the chapter</h2>
+<div class="sec-actions"><button class="readbtn" data-ch="2" data-label="✓ Mark §2.12 read" data-readbtn="sec-2-12" onclick="toggleRead('sec-2-12')">✓ Mark §2.12 read</button></div><h2 id="g2-the-three-results-that-run-the-chapter">The three results that run the chapter</h2>
 <ol>
 <li><strong>Windkessel (§2.1):</strong> Q = K·dp/dt + p/R — the elastic aorta plus a constant peripheral resistance turns the ventricle's pulses into the aorta's smooth, high-mean pressure.</li>
 <li><strong>Wall stress &amp; Starling (§2.1):</strong> average circumferential wall stress ⟨σ_θ⟩ = (pᵢa² − pₒb²)/(b² − a²), so stress grows with pressure <em>and</em> radius — and because sarcomere length tracks radius on a fixed sarcomere count, a fuller heart also contracts harder (until it slides off the length–tension curve's ascending leg).</li>
 <li><strong>The P–V loop (§2.4):</strong> the loop's area is the stroke work, and every loop's end-systolic corner sits on one load-independent isovolumic pressure line — contractility you can read off a graph.</li>
 </ol>
-<h2>Numbers worth memorizing</h2>
+<h2 id="g2-numbers-worth-memorizing">Numbers worth memorizing</h2>
 <table>
 <thead>
 <tr>
@@ -470,7 +520,7 @@ Companion: Anki deck <code>fung-circulation-ch2.apkg</code> (20 cards).</p>
 </tr>
 </tbody>
 </table>
-<h2>Traps the chapter sets (and the Anki deck tests)</h2>
+<h2 id="g2-traps-the-chapter-sets-and-the-anki-deck">Traps the chapter sets (and the Anki deck tests)</h2>
 <ul>
 <li><strong>Papillary muscles do not operate the valves</strong> — deceleration closes them (§1.5's mechanism); the papillary muscles tension the closed membrane and keep it from inverting.</li>
 <li><strong>No-load is not zero-stress</strong> — an unloaded ventricle still springs open when cut. Strain measured from the wrong reference is wrong strain.</li>
@@ -480,7 +530,7 @@ Companion: Anki deck <code>fung-circulation-ch2.apkg</code> (20 cards).</p>
 <li><strong>Starling's law has a domain</strong> — it dies when the operating point leaves the ascending leg of the length–tension curve.</li>
 <li><strong>The Windkessel's R is a modeling choice</strong> — constant peripheral resistance is what makes the equation solvable and diastole predictable; real resistance is regulated minute to minute (§1.7).</li>
 </ul>
-<h2>Problems worth attempting (end of chapter)</h2>
+<h2 id="g2-problems-worth-attempting-end-of-chapter">Problems worth attempting (end of chapter)</h2>
 <ul>
 <li><strong>2.3</strong> The spherical-shell left ventricle, end to end — passive stress, active stress, sarcomere length from Fig. 2.1:3. The chapter in one problem. <em>(§§2.1, 2.9)</em></li>
 <li><strong>2.15</strong> The aortic and pulmonary valves have no papillary muscles — so how do <em>they</em> hold pressure when closed? Laplace's law applied to semilunar cusps. <em>(§2.5)</em></li>
@@ -488,8 +538,12 @@ Companion: Anki deck <code>fung-circulation-ch2.apkg</code> (20 cards).</p>
 <li><strong>2.13 / 2.14</strong> Formulating finite elements for the myocardium at rest and in contraction — what information does the computation actually need? <em>(§2.12)</em></li>
 <li><strong>2.9</strong> Lee &amp; Talbot's rigid-flap mitral model blows up at the instant of closing (infinite velocity, closure impossible without regurgitation) — fix the theory with flexible, curved leaflets. <em>(§2.5)</em></li>
 <li>The remaining problems (2.16–2.31 range widely — membranes, bone, skin surgery, oxygenators) are Fung's general biomechanics gymnasium; attempt as appetite allows.</li>
-</ul></div></section>
-  <section id="cards">
+</ul></div>
+        <div class="chapnav-foot" id="chapnav-foot"></div>
+      </div>
+    </div>
+  </section>
+  <section id="cards" style="display:none">
     <div class="chips" id="chips"></div>
     <div class="flashcard" id="flashcard" onclick="flip()">
       <div class="topic" id="fc-topic"></div>
@@ -514,59 +568,177 @@ const CHAPTERS = {
   1: { subtitle: 'Chapter 1 — Physical Principles of Circulation · Biomechanics: Circulation (2nd ed.)', cards: [{"topic": "Deceleration and Bernoulli", "q": "Section 1.5's surprise: how can DECELERATION create a pressure gradient?", "a": "Moving fluid has momentum. When flow slows suddenly, that momentum piles up as pressure. Fung uses this in his argument about how heart valves close."}, {"topic": "Deceleration and Bernoulli", "q": "What makes Fung's Bernoulli equation 'generalized' (Section 1.6)?", "a": "Textbook Bernoulli assumes frictionless flow, where energy is perfectly conserved. Fung's version subtracts the energy lost to viscous friction along the path — which real blood flow always has."}, {"topic": "Deceleration and Bernoulli", "q": "In a narrowing (stenosis), what does the Bernoulli trade-off say happens to pressure where the flow speeds up?", "a": "Pressure drops where speed rises: kinetic energy gained is pressure energy spent — and friction then takes an additional cut on top."}, {"topic": "Peripheral Resistance", "q": "How does Section 1.7 build up total peripheral resistance?", "a": "As a sum: the integrated frictional loss along every segment of the circuit, divided by the cardiac output. The arterioles are singled out as the control site — their muscular walls change diameter, and diameter is the strongest lever on resistance."}, {"topic": "Peripheral Resistance", "q": "Segments arranged in series, one after another: how do their resistances combine?", "a": "They add. Total resistance of a series path is the sum of each segment's resistance, and the same flow passes through all of them."}, {"topic": "Conservation Laws", "q": "Fung opens Chapter 1 with three conservation laws. Which three, and what does each one track in the circulation?", "a": "Mass — blood isn't created or destroyed inside the vessels. Momentum — forces change the flow's motion. Energy — the heart's work is fully accounted for: it converts or dissipates, it never vanishes."}, {"topic": "Conservation Laws", "q": "Continuity principle: in steady flow, what happens to blood's average speed where a vessel gets narrower?", "a": "It speeds up. Conservation of mass means the same volume passes every cross-section per second, so average speed is inversely proportional to cross-sectional area."}, {"topic": "Conservation Laws", "q": "Why is blood slowest in the capillaries, even though each capillary is tiny?", "a": "Continuity uses the TOTAL cross-sectional area. One capillary is tiny, but billions in parallel add up to the largest total area in the system — so average speed there is the lowest. That slowness is what gives exchange time to happen."}, {"topic": "Conservation Laws", "q": "At a vessel branch point, what is the Kirchhoff-style rule for the flows?", "a": "What flows in must flow out: flow entering a junction equals the sum of the flows leaving it — the same bookkeeping as electric currents at a junction."}, {"topic": "Forces and Newton's Law", "q": "What force drives blood flow, and what force mainly resists it?", "a": "The pressure gradient drives it — blood flows from higher pressure toward lower. Viscous friction resists it. Gravity and inertia also enter the full balance (Section 1.2)."}, {"topic": "Forces and Newton's Law", "q": "In the momentum balance (Navier-Stokes in words), what two kinds of acceleration does a parcel of blood experience?", "a": "Transient acceleration — speed changing with time at a fixed point (the pulse). Convective acceleration — speeding up or slowing down because the parcel moves into a region of different speed, e.g. entering a narrowing."}, {"topic": "Forces and Newton's Law", "q": "State the fluid momentum balance in plain words.", "a": "Density x (transient + convective acceleration) = -(pressure gradient) + (viscous stresses). Motion on the left, forces on the right — Newton's second law applied to a fluid."}, {"topic": "Overview and History", "q": "Name four figures from Fung's history of the field (Section 1.10).", "a": "Any four of: Huang Ti (the Yellow Emperor), Aristotle, Praxagoras, William Harvey — and the moderns Fung cites alongside them, Fahraeus and Harris."}, {"topic": "Overview and History", "q": "How long is Chapter 1, and what is its actual job in the book?", "a": "About 21 pages. It is the toolbox, not the tour: it lays down the conservation laws and balances that every later chapter — heart, arteries, microcirculation — spends."}, {"topic": "Energy Balance", "q": "Section 1.11 is the longest in the chapter. State its balance: the heart's work goes where?", "a": "Into pressure energy (the main product), kinetic energy of the moving blood, and gravitational potential energy — minus the share continuously dissipated as heat by viscous friction."}, {"topic": "Energy Balance", "q": "Why is the energy balance more than bookkeeping — what does it let you check?", "a": "It is an audit. Any proposed model of the circulation must balance the energy books; if the numbers don't close, the model is wrong somewhere. A lie detector for theories."}, {"topic": "Turbulence", "q": "Why does Fung give turbulence its own early section (1.4) — what does turbulence DO that matters clinically?", "a": "It makes noise. Turbulent flow generates the sounds medicine listens for: Korotkoff sounds (the blood-pressure cuff), heart murmurs, and bruits. It is also implicated in atherogenesis — where arterial disease develops."}, {"topic": "Turbulence", "q": "Laminar vs turbulent flow, one line each.", "a": "Laminar: smooth layers sliding past each other — quiet, orderly. Turbulent: chaotic mixing — noisy and energy-wasting."}, {"topic": "Blood Rheology", "q": "Why can't blood be treated as a simple Newtonian fluid like water? (Section 1.8)", "a": "Blood is a suspension — liquid packed with deformable red cells. Its viscosity is not constant: it changes with shear rate, hematocrit, and vessel size. Rheology is the study of exactly that flow behaviour."}, {"topic": "Blood Rheology", "q": "What does 'non-Newtonian' mean, in one sentence?", "a": "The fluid's viscosity depends on how it is being sheared — push it differently and it flows differently. Water doesn't care; blood does."}] },
   2: { subtitle: 'Chapter 2 — The Heart · Biomechanics: Circulation (2nd ed.)', cards: [{"a":"Otto Frank's model (after Hales): the aorta is an elastic chamber whose volume change is proportional to pressure (constant K), and the periphery is a rigid tube of constant resistance R. Balancing inflow against storage plus outflow: Q = K dp/dt + p/R. It predicts aortic pressure from the ejection history, especially well in diastole.","q":"What is the Windkessel model, and what equation governs it? (Section 2.1)","topic":"Windkessel and Wall Stress"},{"a":"Average wall stress = (pi a^2 - po b^2)/(b^2 - a^2) for inner radius a, outer radius b, inside pressure pi, outside pressure po. Because the wall is incompressible, peak stress scales essentially with pressure x radius^2: raise the pressure OR enlarge the heart and wall stress climbs - the mechanical stimulus for hypertrophy.","q":"Fung models the left ventricle as a thick-walled shell. What does the average wall stress depend on, and why does that explain hypertrophy?","topic":"Windkessel and Wall Stress"},{"a":"The number of sarcomeres in a fiber is fixed, so sarcomere length is proportional to the heart's radius. On the ascending leg of the length-tension curve, longer sarcomeres develop more maximum tension - so a better-filled, larger heart generates a higher systolic pressure. The law fails once the operating point moves off the ascending leg.","q":"How does Fung derive Starling's law of the heart from sarcomeres? (Section 2.1)","topic":"Windkessel and Wall Stress"},{"a":"They rotate continuously with depth (Streeter): longitudinal (apex-to-base) at the epicardium, circumferential - like lines of latitude - at midwall, and longitudinal again at the endocardium. The wall is a wound, layered structure, which is why its mechanics are anisotropic.","q":"How do muscle fiber directions vary through the left ventricular wall? (Section 2.2)","topic":"Geometry and Materials"},{"a":"The AV valves fill the ventricles when pressure is low and velocity is small, so they are built large in area. The aortic and pulmonary valves eject blood at high velocity in systole, so they are smaller. Valve size follows the flow regime of the job.","q":"Why are the mitral and tricuspid valves so much larger than the aortic and pulmonary valves? (Section 2.2)","topic":"Geometry and Materials"},{"a":"SA node (P cells are the pacemakers) -> spreads across the atria at about 1 m/s -> AV node, where junctional fibers slow it to 0.05 m/s (the AV delay) -> bundle of His -> bundle branches -> Purkinje fibers at 1-4 m/s -> ventricular muscle cell-to-cell at 0.3-0.4 m/s.","q":"Trace the heart's electrical signal and its speeds. (Section 2.3)","topic":"Electric System"},{"a":"The small diameter and low excitability of the junctional fibers between atrial muscle and the AV node slow conduction to 0.05 m/s. The delay lets atrial contraction finish filling the ventricles before ventricular contraction starts - it is the P-wave to QRS interval on the ECG.","q":"What creates the AV delay, and what is it for? (Section 2.3)","topic":"Electric System"},{"a":"A region of heart wall other than the SA node that initiates beats under special circumstances - when conduction pathways are blocked, when the ectopic site's rhythmicity is enhanced, or when the SA node's rhythmicity is depressed. A backup pacemaker that can also become a troublemaker.","q":"What is an ectopic focus? (Section 2.3)","topic":"Electric System"},{"a":"1) Ventricular filling (bottom arc = the resting P-V curve; mitral opens at the start, closes at the end). 2) Isovolumetric contraction - both valves closed, pressure rises at fixed volume. 3) Ejection through the open aortic valve. 4) Isovolumetric relaxation. The area inside the loop is the stroke work done by the ventricle.","q":"Name the four phases of the pressure-volume loop, and what the loop's area measures. (Section 2.4)","topic":"Cardiac Cycle"},{"a":"Clamp the aorta at various volumes and plot the maximum pressure the ventricle develops against volume: an approximately straight line. Every normal loop's end-systolic corner lands on it, regardless of preload or afterload - a load-independent index of contractility. Epinephrine shifts it up and to the left; heart failure shifts it down and to the right. Its volume intercept is about 5 ml in the dog.","q":"What is the isovolumic pressure line (Suga et al.), and what shifts it? (Section 2.4)","topic":"Cardiac Cycle"},{"a":"Left ventricle 100-150 mmHg; right ventricle only 15-30 mmHg - the right heart runs the same cycle at a fraction of the pressure. Ejection fraction (stroke volume / end-diastolic volume) is 0.55-0.80 at rest.","q":"Normal resting values: LV and RV peak systolic pressures, and the ejection fraction? (Table 2.4:1)","topic":"Cardiac Cycle"},{"a":"Constant volume does not guarantee constant muscle-fiber length: the ventricle changes shape during isovolumetric contraction, so fibers shorten and lengthen regionally even though total volume is fixed. Isovolumic is only an approximation to isometric.","q":"Why does Fung object to calling isovolumetric contraction 'isometric'? (Section 2.4)","topic":"Cardiac Cycle"},{"a":"For constant-area flow the convective acceleration vanishes, leaving dU/dt = -(1/rho) dp/dx. When the stream decelerates (dU/dt negative), the pressure gradient must be positive - pressure rises in the flow direction - and that adverse gradient drives the fluid motion that closes the valve. Deceleration, not backflow, closes heart valves.","q":"State Lee and Talbot's valve-closure equation and what it proves. (Section 2.5)","topic":"Valve Operation"},{"a":"At valve opening, part of the jet curls into the sinus behind each cusp and forms a standing vortex. The vortex keeps the cusp from sticking to the sinus wall and, when ejection decelerates, the adverse pressure gradient feeds sinus flow that carries the cusps into closure. Peak deceleration occurs just before the valve closes.","q":"What does the sinus of Valsalva do for the aortic valve? (Bellhouse & Bellhouse, Section 2.5)","topic":"Valve Operation"},{"a":"By Laplace's law (T1/r1 + T2/r2 = pi - po), when the papillary muscles shorten during isovolumetric contraction they raise the closed cusps' membrane tension T and shrink their radii of curvature r - raising the ventricular pressure the sealed valve can withstand. Fung calls them controllers of ventricular pressure and structural extensions of the membrane; they stop the valve inverting like an umbrella in a strong wind.","q":"If papillary muscles don't open or close the mitral valve, what are they for? (Section 2.5)","topic":"Valve Operation"},{"a":"A contractile element (the actin-myosin sliding machinery) in series with a series elastic element (elasticity of the fibers and crossbridges); that pair sits in parallel with a parallel element (connective tissue and unstimulated cells). Total force F = P + S. Fung warns the active/passive split is a working hypothesis - the elements cannot be pointed to in the tissue.","q":"Describe Hill's three-element model of heart muscle. (Section 2.7)","topic":"Muscle and Models"},{"a":"Only about 3-5 mmHg. The pressure splits into an acceleration pressure (from the flow speeding up and slowing down) and a Bernoulli pressure, rho|v|^2/2, which oscillates at twice the frequency of the acceleration part. The two contributions are the same order of magnitude.","q":"In Jones's 'pulsating bulb' model of ejection, how big are the pressure differences inside the ventricle, and what two parts compose them? (Section 2.8)","topic":"Muscle and Models"},{"a":"The configuration the heart wall takes when all stresses are removed. Cut a ventricular ring and it springs open (the opening angle); slice the opened piece and it deforms further - proof that the merely unloaded, no-load heart still carries residual stress. Strain only has meaning measured from the zero-stress state.","q":"What is the zero-stress state of the heart, and what experiment reveals it? (Section 2.9)","topic":"Residual Stress"},{"a":"In the zero-stress state, sarcomere length was 1.84 +/- 0.05 micrometers and uniform across the wall; in the intact no-load heart it graded from epicardium to endocardium. This supports Fung's principle of optimal operation (the uniform-strain idea): the wall is built so sarcomere lengths - and hence end-diastolic strains - come out uniform.","q":"What did Rodriquez et al. (1993) find about sarcomere length across the LV wall, and which hypothesis did it support? (Section 2.9)","topic":"Residual Stress"},{"a":"No stress gauge exists. Strain can be measured (implanted-marker tetrahedra give all six strain components), but stress only comes out of solving a boundary-value problem with an assumed constitutive law, checked against measured motion. So constitutive identification is an inverse problem, finite-element stress analysis is the working tool, and each wall layer must be modeled from its own zero-stress state.","q":"Why can stress in the heart never be measured directly, and what follows from that? (Sections 2.11-2.12)","topic":"Stress Analysis"}] }
 };
+const TOC = {"1": [{"id": "g1-physical-principles-of-circulation-pp-1-", "level": 2, "label": "\"Physical Principles of Circulation\" (pp. 1\u201322)", "sec": null}, {"id": "g1-the-chapter-in-one-sentence", "level": 2, "label": "The chapter in one sentence", "sec": null}, {"id": "g1-section-by-section", "level": 2, "label": "Section by section", "sec": null}, {"id": "sec-1-1", "level": 3, "label": "1.1 Conservation Laws (p. 1)", "sec": "1.1"}, {"id": "sec-1-2", "level": 3, "label": "1.2 Forces That Drive or Resist Blood Flow (pp. 1\u20133)", "sec": "1.2"}, {"id": "sec-1-3", "level": 3, "label": "1.3 Newton's Law of Motion Applied to a Fluid (pp. 3\u20136)", "sec": "1.3"}, {"id": "sec-1-4", "level": 3, "label": "1.4 Importance of Turbulence (pp. 6\u20138)", "sec": "1.4"}, {"id": "sec-1-5", "level": 3, "label": "1.5 Deceleration as a Generator of Pressure Gradient (p. 8)", "sec": "1.5"}, {"id": "sec-1-6", "level": 3, "label": "1.6 Generalized Bernoulli's Equation (pp. 9\u201310)", "sec": "1.6"}, {"id": "sec-1-7", "level": 3, "label": "1.7 Analysis of Total Peripheral Flow Resistance (pp. 10\u201313)", "sec": "1.7"}, {"id": "sec-1-8", "level": 3, "label": "1.8 Importance of Blood Rheology (pp. 13\u201314)", "sec": "1.8"}, {"id": "sec-1-9", "level": 3, "label": "1.9 Mechanics of Circulation (p. 14)", "sec": "1.9"}, {"id": "sec-1-10", "level": 3, "label": "1.10 A Little Bit of History (pp. 14\u201316)", "sec": "1.10"}, {"id": "sec-1-11", "level": 3, "label": "1.11 Energy Balance Equation (pp. 16\u201321)", "sec": "1.11"}, {"id": "g1-the-three-equations-that-run-the-chapter", "level": 2, "label": "The three equations that run the chapter", "sec": null}, {"id": "g1-numbers-worth-memorizing", "level": 2, "label": "Numbers worth memorizing", "sec": null}, {"id": "g1-traps-the-chapter-sets-and-the-anki-deck", "level": 2, "label": "Traps the chapter sets (and the Anki deck tests)", "sec": null}, {"id": "g1-problems-worth-attempting-end-of-chapter", "level": 2, "label": "Problems worth attempting (end of chapter)", "sec": null}], "2": [{"id": "g2-the-heart-pp-23-107", "level": 2, "label": "\"The Heart\" (pp. 23\u2013107)", "sec": null}, {"id": "g2-the-chapter-in-one-sentence", "level": 2, "label": "The chapter in one sentence", "sec": null}, {"id": "g2-section-by-section", "level": 2, "label": "Section by section", "sec": null}, {"id": "sec-2-1", "level": 3, "label": "2.1 Introduction (pp. 23\u201326)", "sec": "2.1"}, {"id": "sec-2-2", "level": 3, "label": "2.2 Geometry and Materials of the Heart (pp. 27\u201329)", "sec": "2.2"}, {"id": "sec-2-3", "level": 3, "label": "2.3 Electric System (pp. 30\u201333)", "sec": "2.3"}, {"id": "sec-2-4", "level": 3, "label": "2.4 Mechanical Events in a Cardiac Cycle (pp. 34\u201341)", "sec": "2.4"}, {"id": "sec-2-5", "level": 3, "label": "2.5 How Are the Heart Valves Operated? (pp. 42\u201348)", "sec": "2.5"}, {"id": "sec-2-6", "level": 3, "label": "2.6 Equations of Heart Mechanics (pp. 49\u201364)", "sec": "2.6"}, {"id": "sec-2-7", "level": 3, "label": "2.7 Active Contraction of Heart Muscle (pp. 65\u201368)", "sec": "2.7"}, {"id": "sec-2-8", "level": 3, "label": "2.8 Fluid Mechanics of the Heart (pp. 69\u201371)", "sec": "2.8"}, {"id": "sec-2-9", "level": 3, "label": "2.9 Solid Mechanics of the Heart (pp. 72\u201380)", "sec": "2.9"}, {"id": "sec-2-10", "level": 3, "label": "2.10 Experimental Strain Analysis (pp. 81\u201385)", "sec": "2.10"}, {"id": "sec-2-11", "level": 3, "label": "2.11 Constitutive Equations of the Materials of the Heart (pp. 86\u201387)", "sec": "2.11"}, {"id": "sec-2-12", "level": 3, "label": "2.12 Stress Analysis (pp. 88\u201395)", "sec": "2.12"}, {"id": "g2-the-three-results-that-run-the-chapter", "level": 2, "label": "The three results that run the chapter", "sec": null}, {"id": "g2-numbers-worth-memorizing", "level": 2, "label": "Numbers worth memorizing", "sec": null}, {"id": "g2-traps-the-chapter-sets-and-the-anki-deck", "level": 2, "label": "Traps the chapter sets (and the Anki deck tests)", "sec": null}, {"id": "g2-problems-worth-attempting-end-of-chapter", "level": 2, "label": "Problems worth attempting (end of chapter)", "sec": null}]};
+const SEC_CARDS = {"1": {"1.5": [0], "1.6": [1], "1.7": [3], "1.2": [9], "1.10": [12], "1.11": [14], "1.8": [18]}, "2": {"2.1": [0, 2], "2.2": [3, 4], "2.3": [5, 6, 7], "2.4": [8, 9, 11], "2.5": [12, 13, 14], "2.7": [15], "2.8": [16], "2.9": [17, 18], "2.11": [19]}};
+const CH_META = {
+  1: { title: 'Chapter 1 — Physical Principles of Circulation', pages: 'Book pp. 1–22' },
+  2: { title: 'Chapter 2 — The Heart', pages: 'Book pp. 23–107' }
+};
 let chapter = 1;
 let ALL = CHAPTERS[1].cards;
-let deck = ALL.slice(), idx = 0, flipped = false, filter = 'All';
+let deck = ALL.slice(), idx = 0, flipped = false, filter = 'All', sectionFilter = null;
 
-function setChapter(n) {
+/* ----- progress (local, on-device only) ----- */
+const PKEY = 'fungStudyProgressV1';
+let prog = { read: {1: [], 2: []}, seen: {1: [], 2: []} };
+try { const raw = localStorage.getItem(PKEY); if (raw) { const p = JSON.parse(raw); if (p.read && p.seen) prog = p; } } catch (e) {}
+function saveProg() { try { localStorage.setItem(PKEY, JSON.stringify(prog)); } catch (e) {} }
+function toggleRead(id) {
+  const arr = prog.read[chapter];
+  const i = arr.indexOf(id);
+  if (i >= 0) arr.splice(i, 1); else arr.push(id);
+  saveProg(); paintRead();
+}
+function paintRead() {
+  document.querySelectorAll('[data-readbtn]').forEach(b => {
+    const on = (prog.read[b.getAttribute('data-ch')] || []).includes(b.getAttribute('data-readbtn'));
+    b.classList.toggle('done', on);
+    b.textContent = on ? '✓ Read' : b.getAttribute('data-label');
+  });
+  document.querySelectorAll('.toc .tick').forEach(b => {
+    b.classList.toggle('done', prog.read[chapter].includes(b.getAttribute('data-tick')));
+  });
+}
+
+/* ----- views ----- */
+function goHome() {
+  document.getElementById('home').style.display = 'block';
+  document.getElementById('guide').style.display = 'none';
+  document.getElementById('cards').style.display = 'none';
+  document.getElementById('ctx-nav').style.display = 'none';
+  document.getElementById('ctx-label').textContent = '2 chapters · 40 cards';
+  buildHome();
+  window.scrollTo(0, 0);
+}
+function buildHome() {
+  const el = document.getElementById('chapcards');
+  el.innerHTML = '';
+  [1, 2].forEach(n => {
+    const totalSec = TOC[n].filter(e => e.level === 3).length;
+    const readSec = TOC[n].filter(e => e.level === 3 && prog.read[n].includes(e.id)).length;
+    const seen = prog.seen[n].length, total = CHAPTERS[n].cards.length;
+    const card = document.createElement('div');
+    card.className = 'chapcard';
+    card.innerHTML =
+      '<h2>' + CH_META[n].title + '</h2>' +
+      '<div class="sub">' + CHAPTERS[n].subtitle.split('·')[1].trim() + '</div>' +
+      '<div class="meta">' + CH_META[n].pages + ' · ' + totalSec + ' sections · ' + total + ' flashcards</div>' +
+      '<div class="prog">Sections read: ' + readSec + ' / ' + totalSec + '<div class="bar"><div class="fill" style="width:' + (totalSec ? 100 * readSec / totalSec : 0) + '%"></div></div></div>' +
+      '<div class="prog">Cards seen: ' + seen + ' / ' + total + '<div class="bar"><div class="fill" style="width:' + (total ? 100 * seen / total : 0) + '%"></div></div></div>' +
+      '<div class="actions"><button class="primary" onclick="openChapter(' + n + ',\'guide\')">📖 Read the guide</button>' +
+      '<button onclick="openChapter(' + n + ',\'cards\')">🃏 Flashcards</button></div>';
+    el.appendChild(card);
+  });
+}
+function openChapter(n, view) {
   chapter = n;
   ALL = CHAPTERS[n].cards;
-  deck = ALL.slice(); idx = 0; flipped = false; filter = 'All';
-  document.getElementById('chapter-subtitle').textContent = CHAPTERS[n].subtitle;
+  deck = ALL.slice(); idx = 0; flipped = false; filter = 'All'; sectionFilter = null;
   document.getElementById('guide-1').style.display = n === 1 ? 'block' : 'none';
   document.getElementById('guide-2').style.display = n === 2 ? 'block' : 'none';
-  document.getElementById('ch-1').className = n === 1 ? 'active' : '';
-  document.getElementById('ch-2').className = n === 2 ? 'active' : '';
-  document.getElementById('tab-cards').textContent = '🃏 Flashcards (' + ALL.length + ')';
-  buildChips(); render();
+  document.getElementById('ctx-label').textContent = CH_META[n].title;
+  document.getElementById('ctx-nav').style.display = '';
+  buildToc(); buildChips(); buildFootNav(); render();
+  showView(view);
+  window.scrollTo(0, 0);
 }
+function showView(v) {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('guide').style.display = v === 'guide' ? 'block' : 'none';
+  document.getElementById('cards').style.display = v === 'cards' ? 'block' : 'none';
+  document.getElementById('tab-guide').className = v === 'guide' ? 'active' : '';
+  document.getElementById('tab-cards').className = v === 'cards' ? 'active' : '';
+  if (v === 'guide') paintRead();
+}
+function buildFootNav() {
+  const el = document.getElementById('chapnav-foot');
+  if (chapter === 1) el.innerHTML = '<span></span><button onclick="openChapter(2,\'guide\')">Next: Chapter 2 — The Heart →</button>';
+  else el.innerHTML = '<button onclick="openChapter(1,\'guide\')">← Chapter 1 — Physical Principles</button><span></span>';
+}
+function buildToc() {
+  const el = document.getElementById('tocbody');
+  el.innerHTML = '';
+  TOC[chapter].forEach(e => {
+    const row = document.createElement('div');
+    row.className = 'trow';
+    const a = document.createElement('a');
+    a.href = '#' + e.id;
+    a.textContent = e.label;
+    if (e.level === 3) a.className = 'lvl3';
+    a.onclick = ev => { ev.preventDefault(); const t = document.getElementById(e.id); if (t) t.scrollIntoView({behavior: 'smooth', block: 'start'}); if (window.innerWidth < 960) document.getElementById('tocbody').style.display = 'none'; };
+    row.appendChild(a);
+    if (e.level === 3) {
+      const tick = document.createElement('button');
+      tick.className = 'tick'; tick.textContent = '✓'; tick.title = 'Mark read';
+      tick.setAttribute('data-tick', e.id);
+      tick.onclick = () => toggleRead(e.id);
+      row.appendChild(tick);
+    }
+    el.appendChild(row);
+  });
+  paintRead();
+}
+function toggleToc() {
+  const b = document.getElementById('tocbody');
+  b.style.display = b.style.display === 'none' ? 'block' : 'none';
+}
+function studySection(ch, sec) {
+  if (ch !== chapter) openChapter(ch, 'cards');
+  const idxs = (SEC_CARDS[ch][sec] || []);
+  sectionFilter = sec;
+  filter = 'Section';
+  deck = idxs.map(i => ALL[i]); idx = 0; flipped = false;
+  buildChips(); render(); showView('cards');
+  window.scrollTo(0, 0);
+}
+
+/* ----- flashcards ----- */
 function topics() { return ['All'].concat([...new Set(ALL.map(c => c.topic))]); }
 function buildChips() {
   const el = document.getElementById('chips');
   el.innerHTML = '';
+  if (sectionFilter) {
+    const b = document.createElement('button');
+    b.textContent = '§' + sectionFilter + ' cards ✕';
+    b.className = 'active';
+    b.onclick = () => { sectionFilter = null; filter = 'All'; deck = ALL.slice(); idx = 0; flipped = false; buildChips(); render(); };
+    el.appendChild(b);
+  }
   topics().forEach(t => {
     const b = document.createElement('button');
     b.textContent = t + (t === 'All' ? ' ' + ALL.length : ' ' + ALL.filter(c => c.topic === t).length);
     if (t === filter) b.className = 'active';
-    b.onclick = () => { filter = t; deck = (t === 'All') ? ALL.slice() : ALL.filter(c => c.topic === t); idx = 0; flipped = false; buildChips(); render(); };
+    b.onclick = () => { sectionFilter = null; filter = t; deck = (t === 'All') ? ALL.slice() : ALL.filter(c => c.topic === t); idx = 0; flipped = false; buildChips(); render(); };
     el.appendChild(b);
   });
 }
 function render() {
   const c = deck[idx];
-  document.getElementById('fc-topic').textContent = c.topic;
+  if (!c) return;
+  document.getElementById('fc-topic').textContent = c.topic + (sectionFilter ? ' · §' + sectionFilter : '');
   document.getElementById('fc-label').textContent = flipped ? 'ANSWER' : 'QUESTION';
   document.getElementById('fc-text').textContent = flipped ? c.a : c.q;
   document.getElementById('fc-hint').textContent = flipped ? 'Tap to flip back' : 'Tap the card to flip it';
-  document.getElementById('counter').textContent = 'Card ' + (idx + 1) + ' of ' + deck.length;
+  document.getElementById('counter').textContent = 'Card ' + (idx + 1) + ' of ' + deck.length + ' · ' + prog.seen[chapter].length + ' of ' + ALL.length + ' seen';
 }
-function flip() { flipped = !flipped; render(); }
+function flip() {
+  flipped = !flipped;
+  if (flipped) {
+    const gi = ALL.indexOf(deck[idx]);
+    if (gi >= 0 && !prog.seen[chapter].includes(gi)) { prog.seen[chapter].push(gi); saveProg(); }
+  }
+  render();
+}
 function next() { idx = (idx + 1) % deck.length; flipped = false; render(); }
 function prev() { idx = (idx - 1 + deck.length) % deck.length; flipped = false; render(); }
 function shuffle() { for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; } idx = 0; flipped = false; render(); }
-function showView(v) {
-  document.getElementById('guide').style.display = v === 'guide' ? 'block' : 'none';
-  document.getElementById('cards').style.display = v === 'cards' ? 'block' : 'none';
-  document.getElementById('tab-guide').className = v === 'guide' ? 'active' : '';
-  document.getElementById('tab-cards').className = v === 'cards' ? 'active' : '';
-}
 document.addEventListener('keydown', e => {
   if (document.getElementById('cards').style.display === 'none') return;
   if (e.key === 'ArrowRight') next();
   if (e.key === 'ArrowLeft') prev();
   if (e.key === ' ') { e.preventDefault(); flip(); }
 });
-buildChips(); render();
+goHome();
 </script>
 </body>
 </html>
