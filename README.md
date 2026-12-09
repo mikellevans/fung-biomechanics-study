@@ -11,13 +11,14 @@ Fung's texts founded modern bioengineering and are still assigned in graduate bi
 | Chapter | Study guide | Anki deck |
 |---|---|---|
 | Ch. 1 — Physical Principles of Circulation | [study-guide.md](ch01-study-guide.md) · PDF | 20 cards, 8 topic subdecks (.apkg) |
+| Ch. 2 — The Heart | [study-guide.md](ch02-study-guide.md) · PDF | 20 cards, 8 topic subdecks (.apkg) |
 
 *((The PDF and Anki deck sit next to the guide in this repo — download them from the file list above, or grab the whole repo as a ZIP from the green Code button.)
 
 ## Roadmap
 
 - [x] Circulation Ch. 1 — Physical Principles of Circulation
-- [ ] Circulation Ch. 2 — The Heart (with Milnor, *Hemodynamics*, Ch. 10 as companion reading)
+- [x] Circulation Ch. 2 — The Heart (with Milnor, *Hemodynamics*, Ch. 10 as companion reading)
 - [ ] Circulation Ch. 3 — Blood Flow in Arteries
 - [ ] Circulation Ch. 5 — Microcirculation
 - [ ] *Mechanical Properties of Living Tissues* Ch. 2 & 3 — Constitutive Equations; Flow Properties of Blood
